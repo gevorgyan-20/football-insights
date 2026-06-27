@@ -6,11 +6,10 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import { Compass, Sparkles, AlertTriangle, ShieldAlert, ArrowRightLeft, Info } from 'lucide-react';
+import { Sparkles, ShieldAlert, ArrowRightLeft, Info } from 'lucide-react';
 import AppShell from '../components/AppShell';
 import FootballPitch from '../components/FootballPitch';
 import { FORMATIONS } from '../data/formations';
-import { PlayerNode } from '../types/tactical';
 
 export default function TacticalAnalyzer() {
   const [formationAId, setFormationAId] = useState<string>(FORMATIONS[0].id);
@@ -27,9 +26,7 @@ export default function TacticalAnalyzer() {
 
   const tacticalVerdict = useMemo(() => {
     const pressDiff = formationA.teamStats.pressingHeight - formationB.teamStats.pressingHeight;
-    const widthDiff = formationA.teamStats.width - formationB.teamStats.width;
     const vertDiff = formationA.teamStats.verticality - formationB.teamStats.verticality;
-    const compDiff = formationA.teamStats.compactness - formationB.teamStats.compactness;
 
     let analysis = '';
     let weaknessA = '';
@@ -70,7 +67,7 @@ export default function TacticalAnalyzer() {
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-10 h-[1px] bg-white/40"></span>
+              <span className="w-10 h-px bg-white/40"></span>
               <span className="text-[10px] uppercase tracking-[0.25em] text-white/60 font-bold">Scouting Ledger • Tactical Lab</span>
             </div>
             <h2 className="text-4xl lg:text-5xl font-serif font-light leading-none tracking-tight text-white uppercase">
@@ -243,7 +240,7 @@ export default function TacticalAnalyzer() {
                 <span>Tactical Verdict Analysis</span>
               </div>
               <p className="text-[10.5px] text-white/70 font-sans leading-relaxed font-light italic bg-black/40 p-4 border border-white/5">
-                "{tacticalVerdict.clashAnalysis}"
+                &quot;{tacticalVerdict.clashAnalysis}&quot;
               </p>
             </div>
 
@@ -255,7 +252,7 @@ export default function TacticalAnalyzer() {
               
               <div className="space-y-2.5">
                 <div className="bg-emerald-950/10 border border-emerald-500/10 p-3 flex items-start space-x-2">
-                  <Info className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <Info className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <div className="text-[9.5px] text-white/65 leading-relaxed font-sans font-light">
                     <strong className="text-emerald-400 font-bold uppercase block font-mono text-[8px] tracking-wider mb-0.5">Alpha Sector Exposure</strong>
                     {tacticalVerdict.vulnerabilityA}
@@ -263,7 +260,7 @@ export default function TacticalAnalyzer() {
                 </div>
 
                 <div className="bg-blue-950/10 border border-blue-500/10 p-3 flex items-start space-x-2">
-                  <Info className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
+                  <Info className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                   <div className="text-[9.5px] text-white/65 leading-relaxed font-sans font-light">
                     <strong className="text-blue-400 font-bold uppercase block font-mono text-[8px] tracking-wider mb-0.5">Beta Sector Exposure</strong>
                     {tacticalVerdict.vulnerabilityB}

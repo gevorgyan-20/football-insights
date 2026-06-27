@@ -51,7 +51,7 @@ export default function ClubProfiles() {
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-10 h-[1px] bg-white/40" />
+              <span className="w-10 h-px bg-white/40" />
               <span className="text-[10px] uppercase tracking-[0.25em] text-white/60 font-bold">Scouting Ledger • Intelligence Hub</span>
             </div>
             <h2 className="text-4xl lg:text-5xl font-serif font-light leading-none tracking-tight text-white uppercase">
@@ -107,7 +107,7 @@ export default function ClubProfiles() {
                   {activeClub.primaryFormation}
                 </div>
               </div>
-              <p className="text-[10px] font-mono text-white/60 leading-relaxed font-sans font-light">
+              <p className="text-[10px] font-mono text-white/60 leading-relaxed font-light">
                 {activeClub.bio}
               </p>
 

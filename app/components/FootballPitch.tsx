@@ -5,8 +5,8 @@
 
 import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { PlayerNode, PlayerCategory } from '../types/tactical';
-import { Shield, Zap, Crosshair, HelpCircle, GripHorizontal } from 'lucide-react';
+import { PlayerNode } from '../types/tactical';
+import { GripHorizontal } from 'lucide-react';
 
 interface FootballPitchProps {
   players: PlayerNode[];
@@ -73,25 +73,12 @@ export default function FootballPitch({
     window.addEventListener('pointerup', handlePointerUp);
   };
 
-  const getCategoryIcon = (category: PlayerCategory) => {
-    switch (category) {
-      case 'GK':
-        return <HelpCircle className="w-3 h-3 text-emerald-400" id="icon-gk" />;
-      case 'DF':
-        return <Shield className="w-3 h-3 text-blue-400" id="icon-df" />;
-      case 'MF':
-        return <Zap className="w-3 h-3 text-amber-400" id="icon-mf" />;
-      case 'FW':
-        return <Crosshair className="w-3 h-3 text-red-400" id="icon-fw" />;
-    }
-  };
-
   const defenders = players.filter(p => p.category === 'DF').sort((a, b) => a.x - b.x);
   const midfielders = players.filter(p => p.category === 'MF').sort((a, b) => a.x - b.x);
   const forwards = players.filter(p => p.category === 'FW').sort((a, b) => a.x - b.x);
 
   return (
-    <div className="relative w-full aspect-[8/11] bg-[#050605] rounded-sm border border-white/10 shadow-xl overflow-hidden select-none" id="tactical-pitch-container">
+    <div className="relative w-full aspect-8/11 bg-[#050605] rounded-sm border border-white/10 shadow-xl overflow-hidden select-none" id="tactical-pitch-container">
       <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-10 pointer-events-none" id="pitch-overlay-header">
         <div className="flex items-center space-x-2 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-sm border border-white/10 shadow-md">
           <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />

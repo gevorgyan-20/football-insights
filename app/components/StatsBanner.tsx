@@ -66,14 +66,14 @@ export default function StatsBanner() {
   return (
     <div
       ref={ref}
-      className="border border-white/[0.07] bg-[#090a09] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y divide-white/[0.05]"
+      className="border border-white/[0.07] bg-[#090a09] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y divide-white/5"
     >
       {GLOBAL_STATS.map((stat, i) => {
         const Icon = stat.icon;
         return (
           <div
             key={stat.label}
-            className="flex flex-col justify-between p-4 group hover:bg-white/[0.03] transition-colors duration-200"
+            className="flex flex-col justify-between p-4 group hover:bg-white/3 transition-colors duration-200"
             style={{
               opacity: inView ? 1 : 0,
               transform: inView ? 'translateY(0)' : 'translateY(8px)',

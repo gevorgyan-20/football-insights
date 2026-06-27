@@ -8,8 +8,9 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Globe, DollarSign, Award, ShieldAlert, Check, Plus, ExternalLink } from 'lucide-react';
+import { X, Award, Plus, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ScoutingPlayer } from '../data/players';
 
 interface PlayerDetailDrawerProps {
@@ -30,13 +31,16 @@ export default function PlayerDetailDrawer({
   const [mounted, setMounted] = useState(false);
   const [imageError, setImageError] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const [prevPlayer, setPrevPlayer] = useState(player);
+  if (player !== prevPlayer) {
+    setPrevPlayer(player);
+    setImageError(false);
+  }
 
   useEffect(() => {
-    setImageError(false);
-  }, [player]);
+    const timer = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (isOpen && mounted) {
@@ -101,17 +105,19 @@ export default function PlayerDetailDrawer({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 220, damping: 28 }}
-            className="fixed top-0 bottom-0 right-0 w-full max-w-lg h-[100dvh] max-h-[100dvh] bg-[#0A0A0A] border-l border-white/10 shadow-2xl z-50 flex flex-col font-mono text-xs"
+            className="fixed top-0 bottom-0 right-0 w-full max-w-lg h-dvh max-h-dvh bg-[#0A0A0A] border-l border-white/10 shadow-2xl z-50 flex flex-col font-mono text-xs"
           >
             <div className="p-6 md:p-8 border-b border-white/10">
               <div className="flex justify-between items-start mb-6">
                 <div className="flex items-center gap-3.5">
                   <div className="w-12 h-12 bg-black border border-white/10 flex items-center justify-center font-mono text-xs text-emerald-400 font-bold relative shrink-0 overflow-hidden">
                     {!imageError && player.imageUrl ? (
-                      <img 
+                      <Image 
                         src={player.imageUrl} 
                         alt={player.name} 
-                        className="w-full h-full object-cover" 
+                        fill
+                        sizes="48px"
+                        className="object-cover" 
                         onError={() => setImageError(true)}
                       />
                     ) : (
@@ -134,15 +140,15 @@ export default function PlayerDetailDrawer({
               </div>
 
               <div className="grid grid-cols-3 gap-3">
-                <div className="bg-white/[0.02] border border-white/5 p-3 text-center">
+                <div className="bg-white/2 border border-white/5 p-3 text-center">
                   <span className="text-[8px] text-white/30 uppercase block mb-1">Position</span>
                   <span className="text-white font-bold tracking-wide">{getCategoryName(player.category)}</span>
                 </div>
-                <div className="bg-white/[0.02] border border-white/5 p-3 text-center">
+                <div className="bg-white/2 border border-white/5 p-3 text-center">
                   <span className="text-[8px] text-white/30 uppercase block mb-1">Nationality</span>
                   <span className="text-white font-bold tracking-wide truncate block">{player.nationality}</span>
                 </div>
-                <div className="bg-white/[0.02] border border-white/5 p-3 text-center">
+                <div className="bg-white/2 border border-white/5 p-3 text-center">
                   <span className="text-[8px] text-white/30 uppercase block mb-1">Value</span>
                   <span className="text-emerald-400 font-bold tracking-wide">€{player.marketValue}M</span>
                 </div>
@@ -177,13 +183,13 @@ export default function PlayerDetailDrawer({
                 </div>
               </div>
 
-              <div className="space-y-3 bg-white/[0.02] border border-white/5 p-4">
+              <div className="space-y-3 bg-white/2 border border-white/5 p-4">
                 <h4 className="text-[9px] text-emerald-400 uppercase tracking-widest flex items-center gap-1">
                   <Award className="w-3.5 h-3.5" />
                   <span>Coach Instructions Ledger</span>
                 </h4>
                 <p className="text-[10.5px] text-white/70 font-sans leading-relaxed font-light italic">
-                  "{player.instructions}"
+                  &quot;{player.instructions}&quot;
                 </p>
               </div>
 

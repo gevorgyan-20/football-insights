@@ -45,7 +45,7 @@ export default function WatchlistPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-10 h-[1px] bg-white/40"></span>
+              <span className="w-10 h-px bg-white/40"></span>
               <span className="text-[10px] uppercase tracking-[0.25em] text-white/60 font-bold">Scouting Ledger • Shortlist Intel</span>
             </div>
             <h2 className="text-4xl lg:text-5xl font-serif font-light leading-none tracking-tight text-white uppercase">

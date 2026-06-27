@@ -8,7 +8,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FORMATIONS } from './data/formations';
-import { PlayerNode, TacticalFormation } from './types/tactical';
+import { PlayerNode } from './types/tactical';
 import FootballPitch from './components/FootballPitch';
 import TacticalControls from './components/TacticalControls';
 import EditorialPanel from './components/EditorialPanel';
@@ -16,7 +16,7 @@ import TransferTracker from './components/TransferTracker';
 import MatchTimeline from './components/MatchTimeline';
 import { CHAMPIONS_LEAGUE_EVENTS } from './data/matchEvents';
 import { INITIAL_TRANSFERS } from './data/transfers';
-import { Newspaper, Clock, TrendingUp, RefreshCw, Flame, Award, ChevronRight, Share2, Compass } from 'lucide-react';
+import { Clock, TrendingUp, Flame, Compass } from 'lucide-react';
 import AppShell from './components/AppShell';
 import StatsBanner from './components/StatsBanner';
 import LiveMatchPulse from './components/LiveMatchPulse';
@@ -36,12 +36,13 @@ export default function Page() {
 
   const activeFormation = FORMATIONS.find((f) => f.id === activeFormationId) || FORMATIONS[0];
 
-  useEffect(() => {
-    const formation = FORMATIONS.find((f) => f.id === activeFormationId) || FORMATIONS[0];
+  const handleSelectFormation = (id: string) => {
+    setActiveFormationId(id);
+    const formation = FORMATIONS.find((f) => f.id === id) || FORMATIONS[0];
     setCurrentPlayers(JSON.parse(JSON.stringify(formation.players)));
     setSelectedPlayerId(null);
     setActiveScenario('standard');
-  }, [activeFormationId]);
+  };
 
   const handleResetFormation = () => {
     const formation = FORMATIONS.find((f) => f.id === activeFormationId) || FORMATIONS[0];
@@ -58,7 +59,7 @@ export default function Page() {
 
   const handleEventFocus = (tacticalStateId: string) => {
     if (['standard', 'buildup', 'pressing', 'lowblock'].includes(tacticalStateId)) {
-      setActiveScenario(tacticalStateId as any);
+      setActiveScenario(tacticalStateId as 'standard' | 'buildup' | 'pressing' | 'lowblock');
       
       if (tacticalStateId === 'buildup') {
         setActiveOverlay('channels');
@@ -188,15 +189,14 @@ export default function Page() {
 
   const [hasSavedFormation, setHasSavedFormation] = useState(false);
 
-  const checkSavedFormation = () => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem(`saved_formation_${activeFormationId}`);
-      setHasSavedFormation(!!saved);
-    }
-  };
-
   useEffect(() => {
-    checkSavedFormation();
+    const timer = setTimeout(() => {
+      if (typeof window !== 'undefined') {
+        const saved = localStorage.getItem(`saved_formation_${activeFormationId}`);
+        setHasSavedFormation(!!saved);
+      }
+    }, 0);
+    return () => clearTimeout(timer);
   }, [activeFormationId]);
 
   const handleSaveFormation = () => {
@@ -276,7 +276,7 @@ export default function Page() {
         </div>
 
         {activeView === 'pitch' ? (
-          <div className="flex items-center space-x-6 text-[10px] font-mono text-white/60 bg-white/[0.03] px-4 py-2.5 rounded-none border border-white/10" id="quick-indicators-banner">
+          <div className="flex items-center space-x-6 text-[10px] font-mono text-white/60 bg-white/3 px-4 py-2.5 rounded-none border border-white/10" id="quick-indicators-banner">
             <div className="flex items-center space-x-2">
               <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
               <span>COMPACTNESS: <strong className="text-white font-bold">{activeTeamStats.compactness}%</strong></span>
@@ -291,7 +291,7 @@ export default function Page() {
             </div>
           </div>
         ) : activeView === 'timeline' ? (
-          <div className="flex items-center space-x-6 text-[10px] font-mono text-white/60 bg-white/[0.03] px-4 py-2.5 rounded-none border border-white/10" id="quick-indicators-banner">
+          <div className="flex items-center space-x-6 text-[10px] font-mono text-white/60 bg-white/3 px-4 py-2.5 rounded-none border border-white/10" id="quick-indicators-banner">
             <div className="flex items-center space-x-2">
               <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
               <span>STORY LIVE TRACKING</span>
@@ -302,7 +302,7 @@ export default function Page() {
             </div>
           </div>
         ) : (
-          <div className="flex items-center space-x-6 text-[10px] font-mono text-white/60 bg-white/[0.03] px-4 py-2.5 rounded-none border border-white/10" id="quick-indicators-banner">
+          <div className="flex items-center space-x-6 text-[10px] font-mono text-white/60 bg-white/3 px-4 py-2.5 rounded-none border border-white/10" id="quick-indicators-banner">
             <div className="flex items-center space-x-2">
               <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
               <span>DEALS INDEXED</span>
@@ -341,7 +341,7 @@ export default function Page() {
               <TacticalControls
                 formations={FORMATIONS}
                 activeFormationId={activeFormationId}
-                onChangeFormation={setActiveFormationId}
+                onChangeFormation={handleSelectFormation}
                 sandboxMode={sandboxMode}
                 onToggleSandbox={() => {
                   setSandboxMode(!sandboxMode);
@@ -394,17 +394,17 @@ export default function Page() {
                 />
               </div>
 
-              <div className="border border-white/10 bg-white/[0.02] p-5 font-mono text-xs rounded-none" id="timeline-tactical-hud">
+              <div className="border border-white/10 bg-white/2 p-5 font-mono text-xs rounded-none" id="timeline-tactical-hud">
                 <div className="flex items-center space-x-2 text-[10px] uppercase text-emerald-400 tracking-wider mb-2.5">
                   <Compass className="w-3.5 h-3.5" />
                   <span>Active Tactical HUD</span>
                 </div>
                 <div className="grid grid-cols-2 gap-3 mb-3.5 text-[10px]">
-                  <div className="bg-white/[0.02] p-2 border border-white/5">
+                  <div className="bg-white/2 p-2 border border-white/5">
                     <span className="text-white/45 text-[8px] uppercase tracking-wider">ACTIVE STATE:</span>
                     <div className="text-white font-bold mt-0.5 uppercase tracking-wide">{activeScenario}</div>
                   </div>
-                  <div className="bg-white/[0.02] p-2 border border-white/5">
+                  <div className="bg-white/2 p-2 border border-white/5">
                     <span className="text-white/45 text-[8px] uppercase tracking-wider">OVERLAY ZONE:</span>
                     <div className="text-white font-bold mt-0.5 uppercase tracking-wide">{activeOverlay === 'none' ? 'OFF' : activeOverlay}</div>
                   </div>

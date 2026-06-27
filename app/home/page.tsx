@@ -7,8 +7,10 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, useInView, AnimatePresence } from 'motion/react';
 import AppShell from '../components/AppShell';
+import logoImg from '@/public/logo.png';
 import {
   Activity, BarChart2, Shield, Users, Globe, Zap,
   ArrowRight, ChevronRight, TrendingUp, Database,
@@ -39,7 +41,6 @@ function AnimatedCounter({ target, suffix = '', prefix = '', duration = 2000 }: 
 }
 
 function useTypingEffect(words: string[], speed = 80, pause = 2000) {
-  const [display, setDisplay] = useState('');
   const [wordIdx, setWordIdx] = useState(0);
   const [charIdx, setCharIdx] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -55,15 +56,16 @@ function useTypingEffect(words: string[], speed = 80, pause = 2000) {
     } else if (deleting && charIdx > 0) {
       timeout = setTimeout(() => setCharIdx(c => c - 1), speed / 2);
     } else {
-      setDeleting(false);
-      setWordIdx(w => (w + 1) % words.length);
+      timeout = setTimeout(() => {
+        setDeleting(false);
+        setWordIdx(w => (w + 1) % words.length);
+      }, speed);
     }
 
-    setDisplay(current.slice(0, charIdx));
     return () => clearTimeout(timeout);
   }, [charIdx, deleting, wordIdx, words, speed, pause]);
 
-  return display;
+  return words[wordIdx].slice(0, charIdx);
 }
 
 function Reveal({ children, delay = 0, className = '' }: {
@@ -180,7 +182,7 @@ export default function HomePage() {
         <section className="relative min-h-[92vh] flex flex-col items-center justify-center overflow-hidden px-6">
 
           <div className="absolute inset-0 pointer-events-none select-none">
-            <div className="absolute inset-0 bg-gradient-to-b from-[#020403] via-[#070808] to-[#070808]" />
+            <div className="absolute inset-0 bg-linear-to-b from-[#020403] via-[#070808] to-[#070808]" />
 
             <div className="absolute inset-0 flex items-center justify-center opacity-[0.04] animate-grid-rotate">
               <svg width="900" height="900" viewBox="0 0 900 900" fill="none" className="text-emerald-400">
@@ -238,7 +240,7 @@ export default function HomePage() {
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="flex justify-center mb-8"
             >
-              <img src="/logo.png" alt="PitchDeck" className="h-28 w-auto object-contain animate-float" />
+              <Image src={logoImg} alt="PitchDeck" className="h-28 w-auto object-contain animate-float" priority />
             </motion.div>
 
             <motion.div
@@ -247,11 +249,11 @@ export default function HomePage() {
               transition={{ delay: 0.2 }}
               className="inline-flex items-center gap-2 mb-6"
             >
-              <span className="w-8 h-[1px] bg-emerald-500/60" />
+              <span className="w-8 h-px bg-emerald-500/60" />
               <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-emerald-400/80">
                 European Football Intelligence Platform
               </span>
-              <span className="w-8 h-[1px] bg-emerald-500/60" />
+              <span className="w-8 h-px bg-emerald-500/60" />
             </motion.div>
 
             <motion.h1
@@ -314,7 +316,7 @@ export default function HomePage() {
                 { icon: Users, label: '20+ Players' },
                 { icon: Activity, label: 'Live Data' },
               ].map(({ icon: Icon, label }) => (
-                <div key={label} className="flex items-center gap-1.5 px-3 py-1 border border-white/8 bg-white/[0.03] text-white/50 font-mono text-[10px] uppercase tracking-wider">
+                <div key={label} className="flex items-center gap-1.5 px-3 py-1 border border-white/8 bg-white/3 text-white/50 font-mono text-[10px] uppercase tracking-wider">
                   <Icon className="w-3 h-3 text-emerald-400" />
                   {label}
                 </div>
@@ -329,7 +331,7 @@ export default function HomePage() {
             className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
           >
             <span className="text-[9px] font-mono uppercase tracking-widest text-white/25">Scroll</span>
-            <div className="w-[1px] h-8 bg-gradient-to-b from-white/20 to-transparent animate-pulse" />
+            <div className="w-px h-8 bg-linear-to-b from-white/20 to-transparent animate-pulse" />
           </motion.div>
         </section>
 
@@ -365,7 +367,7 @@ export default function HomePage() {
                 transition={{ duration: 0.4 }}
               >
                 <p className="text-sm font-serif italic text-white/55 leading-relaxed">
-                  "{INTEL_QUOTES[activeQuote].text}"
+                  &quot;{INTEL_QUOTES[activeQuote].text}&quot;
                 </p>
                 <p className="text-[9px] font-mono uppercase tracking-widest text-emerald-400/60 mt-2">
                   — {INTEL_QUOTES[activeQuote].author}
@@ -388,7 +390,7 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto">
             <Reveal>
               <div className="flex items-center gap-3 mb-3">
-                <span className="w-8 h-[1px] bg-white/30" />
+                <span className="w-8 h-px bg-white/30" />
                 <span className="text-[9px] font-mono uppercase tracking-[0.3em] text-white/40">Platform Modules</span>
               </div>
               <h2 className="text-3xl lg:text-4xl font-serif font-light text-white uppercase mb-2">
@@ -454,7 +456,7 @@ export default function HomePage() {
             <Reveal>
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-[1px] bg-white/30" />
+                  <span className="w-8 h-px bg-white/30" />
                   <span className="text-[9px] font-mono uppercase tracking-[0.3em] text-white/40">Platform Capabilities</span>
                 </div>
                 <h2 className="text-3xl lg:text-4xl font-serif font-light text-white uppercase leading-tight">
@@ -554,7 +556,7 @@ export default function HomePage() {
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="relative">
                       <div className="absolute inset-0 blur-2xl bg-emerald-500/20 rounded-full" />
-                      <img src="/logo.png" alt="PITCHDECK" className="w-24 h-24 object-contain relative z-10 animate-float" />
+                      <Image src={logoImg} alt="PITCHDECK" className="w-24 h-24 object-contain relative z-10 animate-float" />
                     </div>
                   </div>
                   {[0, 60, 120, 180, 240, 300].map((angle) => (
@@ -576,13 +578,13 @@ export default function HomePage() {
             <div className="lg:col-span-8 space-y-6">
               <Reveal>
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-[1px] bg-white/30" />
+                  <span className="w-8 h-px bg-white/30" />
                   <span className="text-[9px] font-mono uppercase tracking-[0.3em] text-white/40">About PitchDeck</span>
                 </div>
               </Reveal>
               <Reveal delay={0.1}>
                 <h2 className="text-3xl lg:text-4xl font-serif font-light text-white uppercase leading-tight">
-                  We decode football's most<br />
+                  We decode football&apos;s most<br />
                   <span className="italic text-emerald-400">complex systems</span>
                 </h2>
               </Reveal>
@@ -597,7 +599,7 @@ export default function HomePage() {
               </Reveal>
               <Reveal delay={0.3}>
                 <p className="text-white/35 font-mono text-xs leading-relaxed max-w-lg">
-                  From Manchester City's positional overloads to Inter Milan's Scudetto
+                  From Manchester City&apos;s positional overloads to Inter Milan&apos;s Scudetto
                   title run under Cristian Chivu — we track the tactical shifts that
                   define the modern game.
                 </p>
@@ -681,7 +683,7 @@ export default function HomePage() {
         <footer className="border-t border-white/6 bg-[#030404] py-10 px-6">
           <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3">
-              <img src="/logo.png" alt="PitchDeck" className="h-8 w-auto object-contain opacity-70" />
+              <Image src={logoImg} alt="PitchDeck" className="h-8 w-auto object-contain opacity-70" />
               <div>
                 <div className="text-[8px] font-mono uppercase tracking-widest text-white/25">Football Data Analytics</div>
                 <div className="text-[8px] font-mono uppercase tracking-widest text-white/15 mt-0.5">© 2025–26 PITCHDECK. All rights reserved.</div>

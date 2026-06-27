@@ -7,15 +7,16 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import NextImage from 'next/image';
 import { notFound, useParams } from 'next/navigation';
 import { motion } from 'motion/react';
 import AppShell, { triggerScoutingToast } from '../../components/AppShell';
 import { SCOUTED_PLAYERS, ScoutingPlayer } from '../../data/players';
 import { useWatchlist } from '../../hooks/useWatchlist';
 import {
-  Globe, Shield, DollarSign, Award, ChevronLeft,
-  Calendar, Ruler, Footprints, Target, Star,
-  TrendingUp, BarChart2, Activity, Play, Plus, Check, Heart
+  Globe, Shield, DollarSign, ChevronLeft,
+  Target, Star,
+  BarChart2, Activity, Heart
 } from 'lucide-react';
 
 const RADAR_LABELS = ['Pace', 'Dribbling', 'Passing', 'Shooting', 'Defending', 'Physical'];
@@ -41,9 +42,14 @@ function buildPolygonPoints(cx: number, cy: number, maxR: number, values: number
 
 function ProfileRadarChart({ player, size = 300 }: { player: ScoutingPlayer; size?: number }) {
   const [animProgress, setAnimProgress] = useState(0);
+  const [prevPlayerId, setPrevPlayerId] = useState(player.id);
+
+  if (player.id !== prevPlayerId) {
+    setPrevPlayerId(player.id);
+    setAnimProgress(0);
+  }
 
   useEffect(() => {
-    setAnimProgress(0);
     const start = performance.now();
     const duration = 1000;
     let frame: number;
@@ -143,7 +149,7 @@ const CAT_COLORS: Record<string, string> = {
 export default function PlayerProfilePage() {
   const params = useParams();
   const player = SCOUTED_PLAYERS.find(p => p.id === params.id);
-  const { watchlist, addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist();
+  const { addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist();
   const [imageExists, setImageExists] = useState(false);
 
   useEffect(() => {
@@ -203,12 +209,14 @@ export default function PlayerProfilePage() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
           
           <div className="md:col-span-5 flex flex-col">
-            <div className="border border-white/10 bg-[#0c0d0c] relative aspect-[4/5] w-full flex-1 flex flex-col items-center justify-center overflow-hidden group">
+            <div className="border border-white/10 bg-[#0c0d0c] relative aspect-4/5 w-full flex-1 flex flex-col items-center justify-center overflow-hidden group">
               {imageExists ? (
-                <img
+                <NextImage
                   src={player.imageUrl}
                   alt={player.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white/30 space-y-4 font-mono select-none">
@@ -362,10 +370,10 @@ export default function PlayerProfilePage() {
               ))}
             </div>
 
-            <div className="bg-white/[0.015] border border-white/5 p-4 space-y-2 mt-4">
+            <div className="bg-white/1.5 border border-white/5 p-4 space-y-2 mt-4">
               <h5 className="text-[8px] font-mono text-emerald-400 uppercase tracking-widest font-bold">Coach Instructions Ledger</h5>
               <p className="text-[11px] font-sans text-white/70 italic leading-relaxed font-light">
-                "{player.instructions}"
+                &quot;{player.instructions}&quot;
               </p>
             </div>
           </div>

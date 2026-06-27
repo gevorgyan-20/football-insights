@@ -8,7 +8,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Award, Shield, AlertTriangle, TrendingUp, HelpCircle, Activity, Play, RefreshCw, BarChart2 } from 'lucide-react';
+import { X, Award, AlertTriangle, Activity, Play, RefreshCw, BarChart2 } from 'lucide-react';
 import { ClubProfile, CLUBS_DATA } from '../data/clubs';
 import { SCOUTED_PLAYERS } from '../data/players';
 
@@ -23,7 +23,8 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const timer = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -56,7 +57,7 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
         window.scrollTo(0, parseInt(scrollY || '0', 10) * -1);
       }
     };
-  }, [isOpen]);
+  }, [isOpen, mounted]);
 
   const [simResult, setSimResult] = useState<{
     running: boolean;
@@ -172,7 +173,7 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 220, damping: 28 }}
-            className="fixed top-0 bottom-0 right-0 w-full max-w-xl h-[100dvh] max-h-[100dvh] bg-[#070808]/98 border-l border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.8)] z-50 flex flex-col font-mono text-xs"
+            className="fixed top-0 bottom-0 right-0 w-full max-w-xl h-dvh max-h-dvh bg-[#070808]/98 border-l border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.8)] z-50 flex flex-col font-mono text-xs"
           >
             <div className="p-6 border-b border-white/10 relative">
               <div 
@@ -202,21 +203,21 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
 
             <div className="flex-1 min-h-0 overflow-y-auto p-6 space-y-6">
               <div className="grid grid-cols-3 gap-3">
-                <div className="bg-white/[0.02] border border-white/5 p-3">
+                <div className="bg-white/2 border border-white/5 p-3">
                   <span className="text-[8px] text-white/35 uppercase block mb-1">Index Players</span>
                   <span className="text-white font-bold text-base">{squad.length} Scouted</span>
                 </div>
-                <div className="bg-white/[0.02] border border-white/5 p-3">
+                <div className="bg-white/2 border border-white/5 p-3">
                   <span className="text-[8px] text-white/35 uppercase block mb-1">Squad Avg Rating</span>
                   <span className="text-emerald-400 font-bold text-base">{averageRating || 'N/A'} OVR</span>
                 </div>
-                <div className="bg-white/[0.02] border border-white/5 p-3">
+                <div className="bg-white/2 border border-white/5 p-3">
                   <span className="text-[8px] text-white/35 uppercase block mb-1">Index Valuation</span>
                   <span className="text-white font-bold text-base">€{totalValue}M</span>
                 </div>
               </div>
 
-              <div className="space-y-4 bg-white/[0.02] border border-white/5 p-4 relative overflow-hidden">
+              <div className="space-y-4 bg-white/2 border border-white/5 p-4 relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-[2px] h-full" style={{ backgroundColor: club.colors.primary }} />
                 <h4 className="text-[9px] text-emerald-400 uppercase tracking-widest flex items-center gap-1.5 font-bold">
                   <BarChart2 className="w-3.5 h-3.5" />
@@ -282,7 +283,7 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
                     {squad.map((player) => {
                       const playerAvgRating = Math.round((player.stats.pace + player.stats.dribbling + player.stats.passing + player.stats.shooting + player.stats.defending + player.stats.physical) / 6);
                       return (
-                        <div key={player.id} className="bg-white/[0.01] hover:bg-white/[0.03] border border-white/5 p-2.5 flex justify-between items-center transition-colors">
+                        <div key={player.id} className="bg-white/1 hover:bg-white/3 border border-white/5 p-2.5 flex justify-between items-center transition-colors">
                           <div className="flex items-center space-x-2.5 min-w-0">
                             <span className={`px-1.5 py-0.5 text-[8px] font-bold border tracking-wider shrink-0 ${getPositionColor(player.category)}`}>
                               {player.category}
@@ -316,7 +317,7 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
                 </h4>
 
                 <div className="flex flex-col sm:flex-row gap-3 items-end">
-                  <div className="flex-grow space-y-1.5">
+                  <div className="grow space-y-1.5">
                     <label className="text-[8.5px] text-white/40 uppercase tracking-wider block">Rival Squad</label>
                     <select
                       value={rivalId}
@@ -332,7 +333,7 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
                   
                   <button
                     onClick={handleSimulate}
-                    disabled={!rivalId || (simResult && simResult.running)}
+                    disabled={!rivalId || !!(simResult && simResult.running)}
                     className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 disabled:bg-white/5 disabled:text-white/20 text-slate-950 font-bold px-4 py-2 uppercase text-[9.5px] flex items-center justify-center gap-1.5 tracking-wider transition-colors duration-250 cursor-pointer"
                   >
                     {simResult && simResult.running ? (

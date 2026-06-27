@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { TacticalFormation, PlayerNode, PlayerCategory } from '../types/tactical';
-import { BookOpen, Check, AlertTriangle, User, Compass, BarChart3 } from 'lucide-react';
+import { Check, AlertTriangle, User, Compass, BarChart3 } from 'lucide-react';
 
 interface EditorialPanelProps {
   formation: TacticalFormation;
@@ -66,7 +66,7 @@ export default function EditorialPanel({
     <div className="w-full flex flex-col space-y-8" id="editorial-panel">
       <div className="border-b border-white/10 pb-6" id="editorial-header">
         <div className="flex items-center gap-2 mb-4">
-          <span className="w-10 h-[1px] bg-white/40"></span>
+          <span className="w-10 h-px bg-white/40"></span>
           <span className="text-[10px] uppercase tracking-[0.25em] text-white/60 font-bold">Tactical Analysis • Feature Column</span>
         </div>
         <h2 className="text-4xl lg:text-5xl font-serif font-light leading-[1.05] tracking-tight text-white uppercase mb-3" id="editorial-formation-name">
@@ -135,7 +135,7 @@ export default function EditorialPanel({
               <div>
                 <span className="text-[9px] font-mono uppercase text-white/45 block mb-1">Tactical Instructions</span>
                 <p className="text-xs text-emerald-400 font-mono italic leading-relaxed border-l border-emerald-500/50 pl-3">
-                  "{selectedPlayer.instructions}"
+                  &quot;{selectedPlayer.instructions}&quot;
                 </p>
               </div>
 

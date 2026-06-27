@@ -6,9 +6,9 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import { Compass, Table, TrendingUp, Trophy, Goal, Activity } from 'lucide-react';
+import { Table, Trophy, Activity } from 'lucide-react';
 import AppShell from '../components/AppShell';
-import { LEAGUES_DATA, LeagueData } from '../data/leagues';
+import { LEAGUES_DATA } from '../data/leagues';
 
 export default function LeagueTables() {
   const [activeLeagueId, setActiveLeagueId] = useState<string>(LEAGUES_DATA[0].id);
@@ -23,7 +23,7 @@ export default function LeagueTables() {
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-10 h-[1px] bg-white/40"></span>
+              <span className="w-10 h-px bg-white/40"></span>
               <span className="text-[10px] uppercase tracking-[0.25em] text-white/60 font-bold">Scouting Ledger • Competition Registry</span>
             </div>
             <h2 className="text-4xl lg:text-5xl font-serif font-light leading-none tracking-tight text-white uppercase">
@@ -78,7 +78,7 @@ export default function LeagueTables() {
                 {activeLeague.standings.map((row) => (
                   <tr 
                     key={row.club}
-                    className="border-b border-white/5 hover:bg-white/[0.01] h-12 text-white/80 transition-colors"
+                    className="border-b border-white/5 hover:bg-white/1 h-12 text-white/80 transition-colors"
                   >
                     <td className="text-center font-bold text-white/60">{row.rank}</td>
                     <td className="pl-3 text-[11px] font-sans font-medium text-white">{row.club}</td>

@@ -12,6 +12,9 @@ export interface WatchlistPlayer extends PlayerNode {
   notes?: string;
   rating?: number;
   addedAt: string;
+  marketValue?: number;
+  nationality?: string;
+  club?: string;
 }
 
 export function useWatchlist() {
@@ -20,16 +23,19 @@ export function useWatchlist() {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      try {
-        const stored = localStorage.getItem('scout_watchlist');
-        if (stored) {
-          setWatchlist(JSON.parse(stored));
+      const timer = setTimeout(() => {
+        try {
+          const stored = localStorage.getItem('scout_watchlist');
+          if (stored) {
+            setWatchlist(JSON.parse(stored));
+          }
+        } catch (err) {
+          console.error('Failed to load watchlist from localStorage', err);
+        } finally {
+          setIsLoaded(true);
         }
-      } catch (err) {
-        console.error('Failed to load watchlist from localStorage', err);
-      } finally {
-        setIsLoaded(true);
-      }
+      }, 0);
+      return () => clearTimeout(timer);
     }
   }, []);
 

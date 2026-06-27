@@ -10,10 +10,7 @@ import {
   Play, 
   Flame, 
   ShieldAlert, 
-  Compass, 
-  HelpCircle, 
   Activity, 
-  TrendingUp, 
   Eye, 
   Zap, 
   GitBranch, 
@@ -115,19 +112,19 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
 
       <div 
         ref={containerRef}
-        className="flex-grow overflow-y-auto pr-2 space-y-8 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent select-none"
+        className="grow overflow-y-auto pr-2 space-y-8 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent select-none"
         style={{ maxHeight: '680px' }}
         id="timeline-scroll-viewport"
       >
         <div className="relative pl-8 md:pl-12 pb-16 pt-4" id="timeline-inner-container">
-          <div className="absolute left-4 md:left-6 top-0 bottom-0 w-[2px] bg-white/[0.05]" />
+          <div className="absolute left-4 md:left-6 top-0 bottom-0 w-[2px] bg-white/5" />
 
           <motion.div 
             style={{ 
               scaleY: scaleYProgress, 
               originY: 0 
             }}
-            className="absolute left-4 md:left-6 top-0 bottom-0 w-[2px] bg-gradient-to-b from-emerald-500 via-emerald-400 to-emerald-600 shadow-[0_0_10px_rgba(52,211,153,0.5)]" 
+            className="absolute left-4 md:left-6 top-0 bottom-0 w-[2px] bg-linear-to-b from-emerald-500 via-emerald-400 to-emerald-600 shadow-[0_0_10px_rgba(52,211,153,0.5)]" 
           />
 
           {events.map((evt, idx) => {
@@ -140,7 +137,7 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
                 className="relative mb-12 last:mb-0"
                 id={`timeline-node-${evt.id}`}
               >
-                <div className="absolute -left-[32px] md:-left-[44px] top-4 z-20 flex items-center justify-center">
+                <div className="absolute left-[-32px] md:left-[-44px] top-4 z-20 flex items-center justify-center">
                   <motion.div
                     animate={{
                       scale: isFocused ? [1, 1.25, 1] : 1,
@@ -171,7 +168,7 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
                   <div className="flex justify-between items-start gap-2 mb-2.5">
                     <div>
                       <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-2.5 py-1.5 border border-emerald-500/20">
-                        MIN {evt.minute}'
+                        MIN {evt.minute}&apos;
                       </span>
                       <span className="text-[9px] font-mono text-white/45 uppercase tracking-widest ml-3 hidden sm:inline-block">
                         • Phase: {evt.eventType}
@@ -204,7 +201,7 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
                   </div>
 
                   {isFocused && (
-                    <div className="absolute top-0 right-0 w-8 h-8 bg-gradient-to-bl from-emerald-500/10 to-transparent pointer-events-none" />
+                    <div className="absolute top-0 right-0 w-8 h-8 bg-linear-to-bl from-emerald-500/10 to-transparent pointer-events-none" />
                   )}
                 </motion.div>
               </div>

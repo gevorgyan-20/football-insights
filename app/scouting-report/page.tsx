@@ -10,9 +10,9 @@ import { motion, AnimatePresence, useInView } from 'motion/react';
 import AppShell from '../components/AppShell';
 import { SCOUTED_PLAYERS, ScoutingPlayer } from '../data/players';
 import {
-  Users, TrendingUp, Globe, DollarSign, Shield,
-  Printer, X, ChevronDown, Award, Zap, Target,
-  ArrowRight, BarChart2, Activity, Star, RefreshCw
+  Globe, DollarSign, Shield,
+  Award, Target,
+  BarChart2, Activity, Star,
 } from 'lucide-react';
 
 const RADAR_LABELS = ['Pace', 'Dribbling', 'Passing', 'Shooting', 'Defending', 'Physical'];
@@ -46,12 +46,20 @@ function RadarChart({
   size?: number;
 }) {
   const [animProgress, setAnimProgress] = useState(0);
+  const [prevPlayerId, setPrevPlayerId] = useState(player.id);
+  const [prevInView, setPrevInView] = useState(false);
   const ref = useRef<SVGSVGElement>(null);
   const inView = useInView(ref, { once: false });
 
+  if (player.id !== prevPlayerId || inView !== prevInView) {
+    setPrevPlayerId(player.id);
+    setPrevInView(inView);
+    setAnimProgress(0);
+  }
+
+
   useEffect(() => {
     if (!inView) return;
-    setAnimProgress(0);
     let frame: number;
     const start = performance.now();
     const duration = 900;
@@ -226,7 +234,7 @@ function PlayerSelectorCard({
           ? 'border-emerald-500/60 bg-emerald-950/20'
           : isCompare
           ? 'border-purple-500/60 bg-purple-950/20'
-          : 'border-white/8 bg-[#0a0b0a] hover:border-white/18 hover:bg-white/[0.03]'
+          : 'border-white/8 bg-[#0a0b0a] hover:border-white/18 hover:bg-white/3'
       }`}
     >
       <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ backgroundColor: color }} />
@@ -267,16 +275,26 @@ export default function ScoutingReportPage() {
   const [compareMode, setCompareMode] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
-  const [showSelector, setShowSelector] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const selectorRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    const timer = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const player = useMemo(
     () => SCOUTED_PLAYERS.find(p => p.id === selectedId) ?? SCOUTED_PLAYERS[0],
     [selectedId]
   );
+
+  const reportIdSuffix = useMemo(() => {
+    let hash = 0;
+    const str = player.id + player.name;
+    for (let i = 0; i < str.length; i++) {
+      hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    return Math.abs(hash % 1000000).toString().padStart(6, '0');
+  }, [player.id, player.name]);
   const comparePlayer = useMemo(
     () => (compareId ? SCOUTED_PLAYERS.find(p => p.id === compareId) : null),
     [compareId]
@@ -295,16 +313,6 @@ export default function ScoutingReportPage() {
     }),
     [categoryFilter, searchQuery]
   );
-
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (selectorRef.current && !selectorRef.current.contains(e.target as Node)) {
-        setShowSelector(false);
-      }
-    };
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
-  }, []);
 
   const handlePlayerClick = (id: string) => {
     if (compareMode) {
@@ -326,7 +334,7 @@ export default function ScoutingReportPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4 no-print">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-10 h-[1px] bg-white/40" />
+              <span className="w-10 h-px bg-white/40" />
               <span className="text-[10px] uppercase tracking-[0.25em] text-white/60 font-bold font-mono">
                 Intelligence Engine • Player Reports
               </span>
@@ -662,7 +670,7 @@ export default function ScoutingReportPage() {
                 <div className="flex items-center justify-between text-[8px] font-mono uppercase tracking-widest text-white/20 pt-2 border-t border-white/5">
                   <span>PITCHDECK Intelligence Engine • 2025-26 Season Data</span>
                   {mounted && (
-                    <span>Report ID: {player.id.toUpperCase()}-{Date.now().toString().slice(-6)}</span>
+                    <span>Report ID: {player.id.toUpperCase()}-{reportIdSuffix}</span>
                   )}
                 </div>
 

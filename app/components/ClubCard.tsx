@@ -7,7 +7,7 @@
 
 import React, { useMemo } from 'react';
 import { motion } from 'motion/react';
-import { Shield, TrendingUp, DollarSign, Users, Award } from 'lucide-react';
+import { Users, Award } from 'lucide-react';
 import { ClubProfile } from '../data/clubs';
 import { INITIAL_TRANSFERS } from '../data/transfers';
 
@@ -52,18 +52,18 @@ export default function ClubCard({ club, onClick, onAnalyze, isActive }: ClubCar
           {club.name}
         </h3>
 
-        <p className="text-[10px] font-mono text-white/50 leading-relaxed font-light line-clamp-2 mt-1 font-sans">
+        <p className="text-[10px] text-white/50 leading-relaxed font-light line-clamp-2 mt-1 font-sans">
           {club.bio}
         </p>
       </div>
 
       <div className="py-2.5 border-t border-b border-white/5 grid grid-cols-2 gap-2 text-[9px] font-mono text-white/60">
         <div className="flex items-center space-x-1.5 truncate">
-          <Users className="w-3 h-3 text-emerald-400 flex-shrink-0" />
+          <Users className="w-3 h-3 text-emerald-400 shrink-0" />
           <span className="truncate">COACH: <strong className="text-white font-bold">{club.manager || 'Arne Slot'}</strong></span>
         </div>
         <div className="flex items-center space-x-1.5 truncate">
-          <Award className="w-3 h-3 text-emerald-400 flex-shrink-0" />
+          <Award className="w-3 h-3 text-emerald-400 shrink-0" />
           <span className="truncate">SHAPE: <strong className="text-white font-bold">{club.primaryFormation}</strong></span>
         </div>
       </div>

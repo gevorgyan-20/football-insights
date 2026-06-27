@@ -5,9 +5,9 @@
 
 "use client";
 
-import React, { useState, useEffect, useMemo, Suspense } from 'react';
+import React, { useState, useMemo, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Search, Compass, ShieldAlert, ArrowUpDown, Award } from 'lucide-react';
+import { Search, ShieldAlert, ArrowUpDown } from 'lucide-react';
 import AppShell, { triggerScoutingToast } from '../components/AppShell';
 import PlayerCard from '../components/PlayerCard';
 import PlayerDetailDrawer from '../components/PlayerDetailDrawer';
@@ -16,7 +16,7 @@ import { useWatchlist } from '../hooks/useWatchlist';
 
 function ScoutingDatabaseContent() {
   const searchParams = useSearchParams();
-  const { watchlist, addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist();
+  const { addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [positionFilter, setPositionFilter] = useState<'All' | 'GK' | 'DF' | 'MF' | 'FW'>('All');
@@ -26,25 +26,27 @@ function ScoutingDatabaseContent() {
   const [selectedPlayer, setSelectedPlayer] = useState<ScoutingPlayer | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  useEffect(() => {
-    const urlSearch = searchParams.get('search');
+  const urlSearch = searchParams.get('search') || '';
+  const [initializedParam, setInitializedParam] = useState<string | null>(null);
+
+  if (urlSearch !== initializedParam) {
+    setInitializedParam(urlSearch);
     if (urlSearch) {
       setSearchQuery(urlSearch);
-      
       const match = SCOUTED_PLAYERS.find(p => p.name.toLowerCase() === urlSearch.toLowerCase());
       if (match) {
         setSelectedPlayer(match);
         setIsDrawerOpen(true);
       }
     }
-  }, [searchParams]);
+  }
 
   const allClubs = useMemo(() => {
     const clubs = new Set(SCOUTED_PLAYERS.map(p => p.club));
     return ['All', ...Array.from(clubs)];
   }, []);
   const filteredAndSortedPlayers = useMemo(() => {
-    let result = SCOUTED_PLAYERS.filter(p => {
+    const result = SCOUTED_PLAYERS.filter(p => {
       const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             p.role.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             p.nationality.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -87,7 +89,7 @@ function ScoutingDatabaseContent() {
       <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <span className="w-10 h-[1px] bg-white/40"></span>
+            <span className="w-10 h-px bg-white/40"></span>
             <span className="text-[10px] uppercase tracking-[0.25em] text-white/60 font-bold">Scouting Ledger • Database Ledger</span>
           </div>
           <h2 className="text-4xl lg:text-5xl font-serif font-light leading-none tracking-tight text-white uppercase">
@@ -149,7 +151,7 @@ function ScoutingDatabaseContent() {
             <div className="relative">
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as any)}
+                onChange={(e) => setSortBy(e.target.value as 'rating-desc' | 'value-desc' | 'value-asc' | 'name-asc')}
                 className="appearance-none bg-black border border-white/10 pl-3 pr-8 py-1.5 text-[10px] text-white/80 focus:outline-none focus:border-emerald-500/50 uppercase tracking-wider cursor-pointer"
               >
                 <option value="rating-desc">Rating (Highest first)</option>

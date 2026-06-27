@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { TacticalFormation } from '../types/tactical';
-import { LayoutGrid, Globe, Compass, RefreshCw, Layers, ShieldCheck, Zap } from 'lucide-react';
+import { Compass, RefreshCw, Layers, ShieldCheck, Zap } from 'lucide-react';
 
 interface TacticalControlsProps {
   formations: TacticalFormation[];
@@ -133,7 +133,7 @@ export default function TacticalControls({
               <button
                 key={scen.id}
                 disabled={isDisabled}
-                onClick={() => onChangeScenario(scen.id as any)}
+                onClick={() => onChangeScenario(scen.id as 'standard' | 'buildup' | 'pressing' | 'lowblock')}
                 className={`flex items-center space-x-2.5 px-3.5 py-3 rounded-sm border text-[10px] font-mono tracking-wider uppercase transition-all duration-200 text-left ${
                   isDisabled
                     ? 'opacity-30 cursor-not-allowed bg-black/10 border-white/5 text-white/20'

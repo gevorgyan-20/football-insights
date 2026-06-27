@@ -7,9 +7,11 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Newspaper, Search, Flame, Bell, X, Check, Menu, ChevronRight, Activity, Zap } from 'lucide-react';
+import { Search, Bell, X, Check, Menu, ChevronRight, Activity, Zap } from 'lucide-react';
 import CommandPalette from './CommandPalette';
+import logoImg from '@/public/logo.png';
 
 export interface ToastMessage {
   id: string;
@@ -24,12 +26,17 @@ interface AppShellProps {
 
 export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setIsMobileMenuOpen(false);
+  }
 
   useEffect(() => {
     const tick = () => {
@@ -46,10 +53,6 @@ export default function AppShell({ children }: AppShellProps) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -126,18 +129,19 @@ export default function AppShell({ children }: AppShellProps) {
             : 'border-white/8 bg-[#070808]/95'
         } backdrop-blur-xl`}
       >
-        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent animate-gradient-x" />
+        <div className="h-px w-full bg-linear-to-r from-transparent via-emerald-500/60 to-transparent animate-gradient-x" />
 
         <div className="max-w-[1400px] mx-auto px-4 lg:px-6 h-14 flex items-center justify-between gap-3">
           <Link href="/home" className="group flex items-center gap-2.5 shrink-0">
-            <img
-              src="/logo.png"
+            <Image
+              src={logoImg}
               alt="PitchDeck Logo"
               className="h-8 w-auto object-contain"
+              priority
             />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-0.5 bg-white/[0.04] border border-white/[0.08] rounded-sm p-0.5">
+          <nav className="hidden lg:flex items-center gap-0.5 bg-white/4 border border-white/8 rounded-sm p-0.5">
             {navItems.map((item) => {
               const isActive = pathname === item.path;
               return (
@@ -147,7 +151,7 @@ export default function AppShell({ children }: AppShellProps) {
                   className={`relative px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-[0.12em] transition-all duration-200 rounded-none group ${
                     isActive
                       ? 'bg-emerald-500 text-slate-950 font-bold'
-                      : 'text-white/45 hover:text-white hover:bg-white/[0.06]'
+                      : 'text-white/45 hover:text-white hover:bg-white/6'
                   }`}
                 >
                   {isActive && (
@@ -160,19 +164,19 @@ export default function AppShell({ children }: AppShellProps) {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden xl:flex items-center gap-1.5 font-mono text-[10px] text-white/30 bg-white/[0.03] border border-white/[0.06] px-2.5 py-1.5">
+            <div className="hidden xl:flex items-center gap-1.5 font-mono text-[10px] text-white/30 bg-white/3 border border-white/[6 px-2.5 py-1.5">
               <Activity className="w-2.5 h-2.5 text-emerald-400 animate-pulse" />
               <span className="tabular-nums tracking-wider">{currentTime}</span>
             </div>
 
             <button
               onClick={() => setIsPaletteOpen(true)}
-              className="flex items-center gap-2 border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08] hover:border-emerald-500/40 px-3 py-1.5 text-[10px] font-mono text-white/50 hover:text-white transition-all duration-200 cursor-pointer group"
+              className="flex items-center gap-2 border border-white/10 bg-white/3 hover:bg-white/8 hover:border-emerald-500/40 px-3 py-1.5 text-[10px] font-mono text-white/50 hover:text-white transition-all duration-200 cursor-pointer group"
               id="search-trigger"
             >
               <Search className="w-3 h-3 text-emerald-400 group-hover:scale-110 transition-transform" />
               <span className="hidden sm:inline">SEARCH</span>
-              <span className="hidden md:inline bg-white/[0.08] text-white/50 px-1 py-0.5 text-[8px] border border-white/[0.08] rounded">
+              <span className="hidden md:inline bg-white/8 text-white/50 px-1 py-0.5 text-[8px] border border-white/8 rounded">
                 ⌘K
               </span>
             </button>
@@ -183,7 +187,7 @@ export default function AppShell({ children }: AppShellProps) {
             </div>
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden flex items-center justify-center w-8 h-8 border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08] transition-all cursor-pointer"
+              className="lg:hidden flex items-center justify-center w-8 h-8 border border-white/10 bg-white/3 hover:bg-white/8 transition-all cursor-pointer"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen
@@ -197,7 +201,7 @@ export default function AppShell({ children }: AppShellProps) {
         {isMobileMenuOpen && (
           <div
             ref={menuRef}
-            className="lg:hidden border-t border-white/[0.08] bg-[#070808]/98 backdrop-blur-xl animate-slide-down"
+            className="lg:hidden border-t border-white/8 bg-[#070808]/98 backdrop-blur-xl animate-slide-down"
           >
             <nav className="max-w-[1400px] mx-auto px-4 py-3 flex flex-col gap-0.5">
               {navItems.map((item) => {
@@ -209,7 +213,7 @@ export default function AppShell({ children }: AppShellProps) {
                     className={`flex items-center justify-between px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.15em] transition-all duration-200 ${
                       isActive
                         ? 'bg-emerald-500 text-slate-950 font-bold'
-                        : 'text-white/50 hover:text-white hover:bg-white/[0.05] border-l-2 border-transparent hover:border-emerald-500/50'
+                        : 'text-white/50 hover:text-white hover:bg-white/5 border-l-2 border-transparent hover:border-emerald-500/50'
                     }`}
                   >
                     <span>{item.name}</span>
@@ -222,8 +226,8 @@ export default function AppShell({ children }: AppShellProps) {
         )}
       </header>
 
-      <div className="bg-black border-b border-white/[0.07] py-1.5 overflow-hidden whitespace-nowrap select-none relative">
-        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-black to-transparent z-10 flex items-center pl-3">
+      <div className="bg-black border-b border-white/7 py-1.5 overflow-hidden whitespace-nowrap select-none relative">
+        <div className="absolute left-0 top-0 bottom-0 w-24 bg-linear-to-r from-black to-transparent z-10 flex items-center pl-3">
           <span className="text-[8px] font-mono font-bold text-emerald-400 tracking-[0.2em] uppercase">FEED</span>
         </div>
         <div className="inline-block animate-marquee text-[9.5px] font-mono tracking-[0.12em] text-white/35 pl-24">
@@ -241,11 +245,11 @@ export default function AppShell({ children }: AppShellProps) {
         </div>
       </div>
 
-      <main className="flex-grow max-w-[1400px] mx-auto w-full px-4 lg:px-6 py-8 md:py-10 animate-fade-in-up">
+      <main className="grow max-w-[1400px] mx-auto w-full px-4 lg:px-6 py-8 md:py-10 animate-fade-in-up">
         {children}
       </main>
 
-      <footer className="border-t border-white/[0.08] bg-black/50 py-6 text-center text-[9.5px] font-mono text-white/35 mt-auto">
+      <footer className="border-t border-white/8 bg-black/50 py-6 text-center text-[9.5px] font-mono text-white/35 mt-auto">
         <div className="max-w-[1400px] mx-auto px-4 lg:px-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2">
             <div className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse" />
@@ -278,12 +282,12 @@ export default function AppShell({ children }: AppShellProps) {
             className="bg-[#0D0F0D] border border-emerald-500/25 text-white p-4 shadow-[0_8px_32px_rgba(0,0,0,0.8)] flex items-start space-x-3 animate-toast-in font-mono text-xs relative overflow-hidden pointer-events-auto"
             style={{ animationDelay: `${i * 50}ms` }}
           >
-            <div className="absolute top-0 left-0 w-[2px] h-full bg-gradient-to-b from-emerald-400 to-emerald-600" />
-            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-emerald-500/50 to-transparent" />
+            <div className="absolute top-0 left-0 w-[2px] h-full bg-linear-to-b from-emerald-400 to-emerald-600" />
+            <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-emerald-500/50 to-transparent" />
             <div className="bg-emerald-500/10 p-1.5 border border-emerald-500/20 text-emerald-400 shrink-0">
               {toast.type === 'success' ? <Check className="w-3.5 h-3.5" /> : <Bell className="w-3.5 h-3.5" />}
             </div>
-            <div className="flex-grow space-y-1 min-w-0">
+            <div className="grow space-y-1 min-w-0">
               <div className="font-bold text-white uppercase tracking-wider text-[10px]">{toast.title}</div>
               <div className="text-white/60 text-[9.5px] leading-relaxed font-sans">{toast.message}</div>
             </div>

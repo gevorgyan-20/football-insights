@@ -8,7 +8,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
-import { Search, Compass, User, RefreshCw, Layers, FileText, ArrowRight } from 'lucide-react';
+import { Search, Compass, User, RefreshCw, Layers, ArrowRight } from 'lucide-react';
 import { FORMATIONS } from '../data/formations';
 import { INITIAL_TRANSFERS } from '../data/transfers';
 
@@ -47,9 +47,11 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
 
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-      setQuery('');
-      setSelectedIndex(0);
+      setTimeout(() => {
+        inputRef.current?.focus();
+        setQuery('');
+        setSelectedIndex(0);
+      }, 50);
     }
   }, [isOpen]);
 
@@ -204,12 +206,12 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                       onMouseEnter={() => setSelectedIndex(index)}
                       className={`w-full text-left px-3 py-3 flex items-center justify-between transition-colors cursor-pointer rounded-none border ${
                         isSelected 
-                          ? 'bg-white/[0.05] border-white/10 text-white' 
+                          ? 'bg-white/5 border-white/10 text-white' 
                           : 'bg-transparent border-transparent text-white/50 hover:text-white'
                       }`}
                     >
                       <div className="flex items-center space-x-3.5 min-w-0">
-                        <div className={`p-1.5 border ${isSelected ? 'bg-white/10 border-white/20' : 'bg-white/[0.02] border-white/5'} flex items-center justify-center`}>
+                        <div className={`p-1.5 border ${isSelected ? 'bg-white/10 border-white/20' : 'bg-white/2 border-white/5'} flex items-center justify-center`}>
                           {item.icon}
                         </div>
                         <div className="truncate">
@@ -239,7 +241,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                   <Layers className="w-6 h-6 text-white/20 animate-pulse" />
                   <div>
                     <div className="font-bold uppercase tracking-wider text-[10px]">No intelligence records found</div>
-                    <div className="text-[10px] font-sans opacity-55 mt-1 max-w-xs leading-relaxed">Try searching for simple words like "Wirtz", "4-3-3", "transfers", or "watchlist"</div>
+                    <div className="text-[10px] font-sans opacity-55 mt-1 max-w-xs leading-relaxed">Try searching for simple words like &quot;Wirtz&quot;, &quot;4-3-3&quot;, &quot;transfers&quot;, or &quot;watchlist&quot;</div>
                   </div>
                 </div>
               )}

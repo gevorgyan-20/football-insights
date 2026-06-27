@@ -6,8 +6,9 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'motion/react';
-import { Globe, Shield, Zap, RefreshCw } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import { ScoutingPlayer } from '../data/players';
 
 interface PlayerCardProps {
@@ -48,7 +49,7 @@ export default function PlayerCard({ player, onClick }: PlayerCardProps) {
       onClick={onClick}
       className="bg-[#0e100e] border border-white/10 p-5 rounded-none flex flex-col justify-between transition-all duration-300 relative group h-66 cursor-pointer"
     >
-      <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-white/[0.015] to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-0 w-20 h-20 bg-linear-to-bl from-white/1.5 to-transparent pointer-events-none" />
 
       <div className="space-y-2">
         <div className="flex justify-between items-center">
@@ -64,10 +65,12 @@ export default function PlayerCard({ player, onClick }: PlayerCardProps) {
         <div className="pt-2 flex items-center space-x-3.5">
           <div className="w-10 h-10 bg-black border border-white/10 flex items-center justify-center font-mono text-xs text-emerald-400 font-bold relative shrink-0 overflow-hidden">
             {!imageError && player.imageUrl ? (
-              <img 
+              <Image 
                 src={player.imageUrl} 
                 alt={player.name} 
-                className="w-full h-full object-cover" 
+                fill
+                sizes="40px"
+                className="object-cover" 
                 onError={() => setImageError(true)}
               />
             ) : (
@@ -87,7 +90,7 @@ export default function PlayerCard({ player, onClick }: PlayerCardProps) {
 
       <div className="py-3 border-y border-white/5 flex flex-wrap gap-1">
         {player.keyAttributes.map((attr, idx) => (
-          <span key={idx} className="bg-white/[0.02] border border-white/5 px-2 py-0.5 text-[8px] font-mono text-white/60 uppercase">
+          <span key={idx} className="bg-white/2 border border-white/5 px-2 py-0.5 text-[8px] font-mono text-white/60 uppercase">
             {attr}
           </span>
         ))}

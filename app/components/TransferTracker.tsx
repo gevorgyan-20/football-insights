@@ -9,16 +9,13 @@ import { PlayerTransfer } from '../types/tactical';
 import { 
   Search, 
   ArrowRight, 
-  Plus, 
   X, 
   ArrowUpDown, 
   TrendingUp, 
   DollarSign, 
-  Calendar, 
   Users, 
   Award, 
   Globe, 
-  FileText,
   Activity,
   UserPlus,
   Compass,
@@ -161,7 +158,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
   }, [transfers]);
 
   const filteredAndSortedTransfers = useMemo(() => {
-    let result = transfers.filter(item => {
+    const result = transfers.filter(item => {
       const matchesSearch = 
         item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         item.previousClub.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -215,7 +212,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
         }}
         className="bg-[#0e100e] border border-white/10 p-5 rounded-sm flex flex-col justify-between relative group h-64"
       >
-        <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-white/[0.02] to-transparent pointer-events-none" />
+        <div className="absolute top-0 right-0 w-16 h-16 bg-linear-to-bl from-white/2 to-transparent pointer-events-none" />
 
         <div className="space-y-2">
           <div className="flex justify-between items-start">
@@ -283,7 +280,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
       <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <span className="w-10 h-[1px] bg-white/40"></span>
+            <span className="w-10 h-px bg-white/40"></span>
             <span className="text-[10px] uppercase tracking-[0.25em] text-white/60 font-bold">Scouting Ledger • Intel Portal</span>
           </div>
           <h2 className="text-4xl lg:text-5xl font-serif font-light leading-none tracking-tight text-white uppercase">
@@ -318,7 +315,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
             <DollarSign className="w-3 h-3 text-emerald-500" />
             <span>Reflects all currently listed deals</span>
           </div>
-          <div className="absolute top-0 right-0 w-12 h-12 bg-white/[0.01] rounded-bl-full pointer-events-none border-l border-b border-white/5" />
+          <div className="absolute top-0 right-0 w-12 h-12 bg-white/1 rounded-bl-full pointer-events-none border-l border-b border-white/5" />
         </div>
 
         <div className="bg-[#0e100e] border border-white/10 p-5 rounded-sm relative overflow-hidden flex flex-col justify-between h-28">
@@ -331,7 +328,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
             <Users className="w-3 h-3 text-emerald-400" />
             <span>Optimal profile development tier</span>
           </div>
-          <div className="absolute top-0 right-0 w-12 h-12 bg-white/[0.01] rounded-bl-full pointer-events-none border-l border-b border-white/5" />
+          <div className="absolute top-0 right-0 w-12 h-12 bg-white/1 rounded-bl-full pointer-events-none border-l border-b border-white/5" />
         </div>
 
         <div className="bg-[#0e100e] border border-white/10 p-5 rounded-sm relative overflow-hidden flex flex-col justify-between h-28">
@@ -346,7 +343,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
             <Award className="w-3 h-3 text-emerald-500" />
             <span>Success rate: {transfers.length ? Math.round((metrics.confirmedCount / transfers.length) * 100) : 0}%</span>
           </div>
-          <div className="absolute top-0 right-0 w-12 h-12 bg-white/[0.01] rounded-bl-full pointer-events-none border-l border-b border-white/5" />
+          <div className="absolute top-0 right-0 w-12 h-12 bg-white/1 rounded-bl-full pointer-events-none border-l border-b border-white/5" />
         </div>
 
         <div className="bg-[#0e100e] border border-white/10 p-5 rounded-sm relative overflow-hidden flex flex-col justify-between h-28">
@@ -365,7 +362,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
             <TrendingUp className="w-3 h-3 text-emerald-400" />
             <span>Highest active deal expenditure</span>
           </div>
-          <div className="absolute top-0 right-0 w-12 h-12 bg-white/[0.01] rounded-bl-full pointer-events-none border-l border-b border-white/5" />
+          <div className="absolute top-0 right-0 w-12 h-12 bg-white/1 rounded-bl-full pointer-events-none border-l border-b border-white/5" />
         </div>
       </div>
 
@@ -476,7 +473,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
               <div className="relative">
                 <select
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as any)}
+                  onChange={(e) => setSortBy(e.target.value as 'fee-desc' | 'fee-asc' | 'age-asc' | 'age-desc')}
                   className="appearance-none bg-black border border-white/10 pl-3 pr-8 py-1.5 text-[10px] font-mono text-white/80 focus:outline-none focus:border-emerald-500/50 uppercase tracking-wider rounded-none cursor-pointer"
                 >
                   <option value="fee-desc">Fee (Highest first)</option>
@@ -577,7 +574,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
 
               {formError && (
                 <div className="bg-red-500/10 border border-red-500/20 text-red-400 px-3 py-2.5 text-xs font-mono mb-4 flex items-center space-x-2">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{formError}</span>
                 </div>
               )}
@@ -611,7 +608,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
                     <label className="text-white/60 uppercase tracking-wider block">Position *</label>
                     <select
                       value={newTransfer.position}
-                      onChange={(e) => setNewTransfer(prev => ({ ...prev, position: e.target.value as any }))}
+                      onChange={(e) => setNewTransfer(prev => ({ ...prev, position: e.target.value as PlayerTransfer['position'] }))}
                       className="w-full bg-black border border-white/10 px-3 py-2 text-white focus:outline-none focus:border-emerald-500/50 rounded-none cursor-pointer"
                     >
                       <option value="Goalkeeper">Goalkeeper</option>
@@ -677,7 +674,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
                     <label className="text-white/60 uppercase tracking-wider block">Deal Status</label>
                     <select
                       value={newTransfer.status}
-                      onChange={(e) => setNewTransfer(prev => ({ ...prev, status: e.target.value as any }))}
+                      onChange={(e) => setNewTransfer(prev => ({ ...prev, status: e.target.value as PlayerTransfer['status'] }))}
                       className="w-full bg-black border border-white/10 px-3 py-2 text-white focus:outline-none focus:border-emerald-500/50 rounded-none cursor-pointer"
                     >
                       <option value="Confirmed">Confirmed</option>
