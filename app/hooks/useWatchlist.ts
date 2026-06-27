@@ -10,7 +10,7 @@ import { PlayerNode } from '../types/tactical';
 
 export interface WatchlistPlayer extends PlayerNode {
   notes?: string;
-  rating?: number; // 1-5 stars
+  rating?: number;
   addedAt: string;
 }
 
@@ -18,7 +18,6 @@ export function useWatchlist() {
   const [watchlist, setWatchlist] = useState<WatchlistPlayer[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Load from localStorage on mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -34,7 +33,6 @@ export function useWatchlist() {
     }
   }, []);
 
-  // Save to localStorage whenever it changes
   const saveWatchlist = useCallback((items: WatchlistPlayer[]) => {
     setWatchlist(items);
     if (typeof window !== 'undefined') {
@@ -47,7 +45,6 @@ export function useWatchlist() {
   }, []);
 
   const addToWatchlist = useCallback((player: PlayerNode) => {
-    // Avoid duplicates
     if (watchlist.some(item => item.id === player.id)) {
       return false;
     }

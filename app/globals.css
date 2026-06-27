@@ -7,9 +7,6 @@
   --font-mono: "JetBrains Mono", monospace;
 }
 
-/* ─────────────────────────────────────────────
-   MARQUEE / TICKER
-───────────────────────────────────────────── */
 @keyframes marquee {
   0%   { transform: translateX(100vw); }
   100% { transform: translateX(-100%); }
@@ -19,9 +16,6 @@
   animation: marquee 55s linear infinite;
 }
 
-/* ─────────────────────────────────────────────
-   FADE IN UP — page enter
-───────────────────────────────────────────── */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -31,9 +25,6 @@
   animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ─────────────────────────────────────────────
-   SLIDE IN RIGHT — drawers
-───────────────────────────────────────────── */
 @keyframes slideInRight {
   from { transform: translateX(100%); opacity: 0; }
   to   { transform: translateX(0);    opacity: 1; }
@@ -43,9 +34,6 @@
   animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ─────────────────────────────────────────────
-   SLIDE DOWN — mobile menu
-───────────────────────────────────────────── */
 @keyframes slideDown {
   from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -55,9 +43,6 @@
   animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ─────────────────────────────────────────────
-   TOAST IN — notifications
-───────────────────────────────────────────── */
 @keyframes toastIn {
   from { opacity: 0; transform: translateY(16px) scale(0.96); }
   to   { opacity: 1; transform: translateY(0)    scale(1); }
@@ -67,9 +52,6 @@
   animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* ─────────────────────────────────────────────
-   GRADIENT X — top accent bar in navbar
-───────────────────────────────────────────── */
 @keyframes gradientX {
   0%   { background-position: 0%   50%; }
   50%  { background-position: 100% 50%; }
@@ -81,9 +63,6 @@
   animation: gradientX 4s ease infinite;
 }
 
-/* ─────────────────────────────────────────────
-   PULSE GLOW — active nav item accent
-───────────────────────────────────────────── */
 @keyframes pulseGlow {
   0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
   50%       { box-shadow: 0 0 8px 2px rgba(16, 185, 129, 0.25); }
@@ -93,9 +72,6 @@
   animation: pulseGlow 2.5s ease-in-out infinite;
 }
 
-/* ─────────────────────────────────────────────
-   STAGGER FADE — grid cards appear in sequence
-───────────────────────────────────────────── */
 @keyframes staggerFadeIn {
   from { opacity: 0; transform: translateY(10px) scale(0.98); }
   to   { opacity: 1; transform: translateY(0)    scale(1); }
@@ -118,9 +94,6 @@
 .animate-stagger > *:nth-child(11) { animation-delay: 0.43s; }
 .animate-stagger > *:nth-child(12) { animation-delay: 0.47s; }
 
-/* ─────────────────────────────────────────────
-   SHIMMER — skeleton loading bars
-───────────────────────────────────────────── */
 @keyframes shimmer {
   0%   { background-position: -200% 0; }
   100% { background-position:  200% 0; }
@@ -137,9 +110,6 @@
   animation: shimmer 2s ease infinite;
 }
 
-/* ─────────────────────────────────────────────
-   FLOAT — decorative elements hover
-───────────────────────────────────────────── */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50%       { transform: translateY(-6px); }
@@ -149,9 +119,6 @@
   animation: float 3.5s ease-in-out infinite;
 }
 
-/* ─────────────────────────────────────────────
-   SPIN SLOW — loading spinners
-───────────────────────────────────────────── */
 @keyframes spinSlow {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
@@ -161,9 +128,6 @@
   animation: spinSlow 3s linear infinite;
 }
 
-/* ─────────────────────────────────────────────
-   COUNTER — number count-up helper
-───────────────────────────────────────────── */
 @keyframes countUp {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -173,9 +137,6 @@
   animation: countUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ─────────────────────────────────────────────
-   BORDER GLOW — hover card borders
-───────────────────────────────────────────── */
 @keyframes borderGlow {
   0%, 100% { border-color: rgba(255,255,255,0.08); }
   50%       { border-color: rgba(16, 185, 129, 0.35); }
@@ -185,9 +146,6 @@
   animation: borderGlow 3s ease-in-out infinite;
 }
 
-/* ─────────────────────────────────────────────
-   FLICKER — live / breaking badges
-───────────────────────────────────────────── */
 @keyframes flicker {
   0%, 100% { opacity: 1; }
   92%       { opacity: 1; }
@@ -201,9 +159,6 @@
   animation: flicker 4s linear infinite;
 }
 
-/* ─────────────────────────────────────────────
-   GLOBAL SCROLLBAR STYLING
-───────────────────────────────────────────── */
 :root {
   scrollbar-width: thin;
   scrollbar-color: rgba(16, 185, 129, 0.3) rgba(255,255,255,0.04);
@@ -214,17 +169,11 @@
 ::-webkit-scrollbar-thumb  { background: rgba(16, 185, 129, 0.3); border-radius: 0; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(16, 185, 129, 0.55); }
 
-/* ─────────────────────────────────────────────
-   SMOOTH FOCUS RINGS
-───────────────────────────────────────────── */
 :focus-visible {
   outline: 1.5px solid rgba(16, 185, 129, 0.7);
   outline-offset: 2px;
 }
 
-/* ─────────────────────────────────────────────
-   GLASS CARD — utility
-───────────────────────────────────────────── */
 .glass-card {
   background: rgba(255,255,255,0.025);
   backdrop-filter: blur(12px);
@@ -237,9 +186,6 @@
   transition: all 0.2s ease;
 }
 
-/* ─────────────────────────────────────────────
-   TYPING CURSOR BLINK
-───────────────────────────────────────────── */
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0; }
@@ -248,9 +194,6 @@
   animation: blink 1s step-end infinite;
 }
 
-/* ─────────────────────────────────────────────
-   SCAN LINE — hero background sweep
-───────────────────────────────────────────── */
 @keyframes scanLine {
   0%   { transform: translateY(-100%); opacity: 0; }
   10%  { opacity: 0.6; }
@@ -261,9 +204,6 @@
   animation: scanLine 6s linear infinite;
 }
 
-/* ─────────────────────────────────────────────
-   NEON GLOW TEXT — hero heading
-───────────────────────────────────────────── */
 @keyframes neonPulse {
   0%, 100% { text-shadow: 0 0 10px rgba(16,185,129,0.5), 0 0 30px rgba(16,185,129,0.2); }
   50%       { text-shadow: 0 0 20px rgba(16,185,129,0.9), 0 0 60px rgba(16,185,129,0.4), 0 0 120px rgba(16,185,129,0.1); }
@@ -272,9 +212,6 @@
   animation: neonPulse 3s ease-in-out infinite;
 }
 
-/* ─────────────────────────────────────────────
-   PARTICLE DRIFT — floating dots
-───────────────────────────────────────────── */
 @keyframes particleDrift {
   0%   { transform: translateY(0px) translateX(0px); opacity: 0.3; }
   33%  { transform: translateY(-18px) translateX(8px); opacity: 0.7; }
@@ -287,9 +224,6 @@
 .animate-particle-4 { animation: particleDrift 9s ease-in-out infinite 0.5s; }
 .animate-particle-5 { animation: particleDrift 5.5s ease-in-out infinite 3s; }
 
-/* ─────────────────────────────────────────────
-   REVEAL FROM BELOW — scroll-based entry
-───────────────────────────────────────────── */
 @keyframes revealUp {
   from { opacity: 0; transform: translateY(32px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -302,9 +236,6 @@
 .animate-reveal-up-delay-3 { animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
 .animate-reveal-up-delay-4 { animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
 
-/* ─────────────────────────────────────────────
-   PITCH GRID ROTATE — hero background
-───────────────────────────────────────────── */
 @keyframes gridRotate {
   0%   { transform: rotate(0deg) scale(1.1); }
   100% { transform: rotate(360deg) scale(1.1); }
@@ -313,9 +244,6 @@
   animation: gridRotate 120s linear infinite;
 }
 
-/* ─────────────────────────────────────────────
-   WIDTH EXPAND — stat bars
-───────────────────────────────────────────── */
 @keyframes widthExpand {
   from { width: 0%; }
 }
@@ -323,9 +251,6 @@
   animation: widthExpand 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
 }
 
-/* ─────────────────────────────────────────────
-   MARQUEE REVERSE — second ticker row
-───────────────────────────────────────────── */
 @keyframes marqueeReverse {
   0%   { transform: translateX(-100%); }
   100% { transform: translateX(100vw); }

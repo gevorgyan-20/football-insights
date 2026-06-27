@@ -12,18 +12,18 @@ export const INITIAL_TRANSFERS: PlayerTransfer[] = [
     fee: 132,
     position: 'Midfielder',
     previousClub: 'Bayer Leverkusen',
-    newClub: 'Liverpool',           // ❌ Was "Real Madrid" — Wirtz chose Liverpool over Madrid
-    age: 22,                        // ❌ Was 23 — he was 22 at time of transfer (summer 2025)
+    newClub: 'Liverpool',
+    age: 22,
     nationality: 'Germany',
     marketValue: 132,
     status: 'Confirmed',
     imageUrl: 'FW',
-    transferDate: 'July 2025',      // ❌ Was "June 2026"
+    transferDate: 'July 2025',
   },
   {
     id: 't2',
     name: 'Viktor Gyökeres',
-    fee: 63,                        // ❌ Was 85 — confirmed fee was €63m + €10m add-ons
+    fee: 63,
     position: 'Forward',
     previousClub: 'Sporting CP',
     newClub: 'Arsenal',
@@ -32,7 +32,7 @@ export const INITIAL_TRANSFERS: PlayerTransfer[] = [
     marketValue: 75,
     status: 'Confirmed',
     imageUrl: 'VG',
-    transferDate: 'July 2025',      // ❌ Was "June 2026"
+    transferDate: 'July 2025',
   },
   {
     id: 't3',
@@ -44,7 +44,7 @@ export const INITIAL_TRANSFERS: PlayerTransfer[] = [
     age: 27,
     nationality: 'Italy',
     marketValue: 75,
-    status: 'Negotiating',          // Unverified — keeping as-is
+    status: 'Negotiating',
     imageUrl: 'AB',
     transferDate: 'July 2026',
   },
@@ -58,7 +58,7 @@ export const INITIAL_TRANSFERS: PlayerTransfer[] = [
     age: 26,
     nationality: 'Portugal',
     marketValue: 50,
-    status: 'Rumor',                // Chelsea interest reported but unconfirmed
+    status: 'Rumor',
     imageUrl: 'DC',
     transferDate: 'August 2026',
   },
@@ -86,9 +86,9 @@ export const INITIAL_TRANSFERS: PlayerTransfer[] = [
     age: 27,
     nationality: 'Portugal',
     marketValue: 90,
-    status: 'Rumor',                // ❌ Was "Confirmed" — no confirmed PSG transfer found
+    status: 'Rumor',
     imageUrl: 'RL',
-    transferDate: 'July 2026',      // ❌ Was "June 2026" — changed to reflect rumor status
+    transferDate: 'July 2026',
   },
   {
     id: 't7',
@@ -97,12 +97,12 @@ export const INITIAL_TRANSFERS: PlayerTransfer[] = [
     position: 'Defender',
     previousClub: 'Lille',
     newClub: 'Manchester United',
-    age: 20,                        // Now 20 (born Nov 2005, transferred July 2024)
+    age: 20,
     nationality: 'France',
-    marketValue: 70,                // ❌ Was 55 — current market value higher after emergence
+    marketValue: 70,
     status: 'Confirmed',
     imageUrl: 'LY',
-    transferDate: 'July 2024',      // ❌ Was "June 2026"
+    transferDate: 'July 2024',
   },
   {
     id: 't8',
@@ -114,7 +114,7 @@ export const INITIAL_TRANSFERS: PlayerTransfer[] = [
     age: 30,
     nationality: 'France',
     marketValue: 40,
-    status: 'Negotiating',          // Unverified — keeping as-is
+    status: 'Negotiating',
     imageUrl: 'MM',
     transferDate: 'August 2026',
   },
@@ -124,27 +124,27 @@ export const INITIAL_TRANSFERS: PlayerTransfer[] = [
     fee: 58,
     position: 'Forward',
     previousClub: 'Athletic Bilbao',
-    newClub: 'Athletic Bilbao',     // ❌ Was "Barcelona" — signed a 10-year extension July 2025
+    newClub: 'Athletic Bilbao',
     age: 23,
     nationality: 'Spain',
-    marketValue: 95,                // ❌ Was 70 — new release clause €95-100m after extension
-    status: 'Rumor',                // ❌ Was "Confirmed" — still at Athletic Bilbao
+    marketValue: 95,
+    status: 'Rumor',
     imageUrl: 'NW',
-    transferDate: 'N/A',            // ❌ Transfer did not happen
+    transferDate: 'N/A',
   },
   {
     id: 't10',
     name: 'João Neves',
-    fee: 60,                        // ❌ Was 70 — confirmed base fee was €60m + €10m add-ons
+    fee: 60,
     position: 'Midfielder',
     previousClub: 'Benfica',
     newClub: 'Paris Saint-Germain',
-    age: 21,                        // Now 21 (was 19 at time of transfer Aug 2024)
+    age: 21,
     nationality: 'Portugal',
-    marketValue: 110,               // ❌ Was 60 — market value has risen significantly
+    marketValue: 110,
     status: 'Confirmed',
     imageUrl: 'JN',
-    transferDate: 'August 2024',    // ❌ Was "June 2026"
+    transferDate: 'August 2024',
   },
   {
     id: 't11',
@@ -156,22 +156,22 @@ export const INITIAL_TRANSFERS: PlayerTransfer[] = [
     age: 24,
     nationality: 'Portugal',
     marketValue: 45,
-    status: 'Negotiating',          // Unverified — keeping as-is
+    status: 'Negotiating',
     imageUrl: 'GI',
     transferDate: 'July 2026',
   },
   {
     id: 't12',
     name: 'Giorgi Mamardashvili',
-    fee: 29,                        // ❌ Was 35 — confirmed fee was £25m/~€29m + add-ons
+    fee: 29,
     position: 'Goalkeeper',
     previousClub: 'Valencia',
     newClub: 'Liverpool',
-    age: 25,                        // ❌ Was 25 — correct (born 2000, now 25)
+    age: 25,
     nationality: 'Georgia',
     marketValue: 35,
     status: 'Confirmed',
     imageUrl: 'GM',
-    transferDate: 'July 2025',      // ❌ Was "June 2026" — officially joined July 1, 2025
+    transferDate: 'July 2025',
   },
 ];

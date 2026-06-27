@@ -17,7 +17,6 @@ export default function TacticalAnalyzer() {
   const [formationBId, setFormationBId] = useState<string>(FORMATIONS[1]?.id || FORMATIONS[0].id);
   const [activeOverlay, setActiveOverlay] = useState<'none' | 'halfspaces' | 'channels' | 'pressing'>('none');
 
-  // Select formations
   const formationA = useMemo(() => {
     return FORMATIONS.find(f => f.id === formationAId) || FORMATIONS[0];
   }, [formationAId]);
@@ -26,7 +25,6 @@ export default function TacticalAnalyzer() {
     return FORMATIONS.find(f => f.id === formationBId) || FORMATIONS[1] || FORMATIONS[0];
   }, [formationBId]);
 
-  // Auto-generate the tactical clash verdict
   const tacticalVerdict = useMemo(() => {
     const pressDiff = formationA.teamStats.pressingHeight - formationB.teamStats.pressingHeight;
     const widthDiff = formationA.teamStats.width - formationB.teamStats.width;
@@ -37,7 +35,6 @@ export default function TacticalAnalyzer() {
     let weaknessA = '';
     let weaknessB = '';
 
-    // Analysis logic
     if (Math.abs(pressDiff) > 15) {
       const higher = pressDiff > 0 ? formationA.name : formationB.name;
       const lower = pressDiff > 0 ? formationB.name : formationA.name;
@@ -52,7 +49,6 @@ export default function TacticalAnalyzer() {
       analysis += `${formationB.name} favors quick vertical releases. If ${formationA.name} commits too many players forward in possession, they will be extremely vulnerable to direct transition counters. `;
     }
 
-    // Vulnerability mapping
     if (formationA.teamStats.width > 80 && formationB.teamStats.compactness > 70) {
       weaknessA = `Due to maximum width usage, ${formationA.name} is vulnerable to quick counters down the channels if their high fullbacks lose possession.`;
       weaknessB = `${formationB.name}'s narrow compactness will struggle to cover the extreme wide isolation zones created by ${formationA.name}'s wingers.`;
@@ -71,7 +67,6 @@ export default function TacticalAnalyzer() {
   return (
     <AppShell>
       <div className="space-y-8">
-        {/* Page Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
           <div>
             <div className="flex items-center gap-2 mb-3">
@@ -86,7 +81,6 @@ export default function TacticalAnalyzer() {
             </p>
           </div>
 
-          {/* Overlay Selector inside comparing dashboard */}
           <div className="flex bg-white/5 p-1 border border-white/10 rounded-sm font-mono text-[9.5px]">
             {(['none', 'halfspaces', 'channels', 'pressing'] as const).map((overlay) => (
               <button
@@ -104,10 +98,8 @@ export default function TacticalAnalyzer() {
           </div>
         </div>
 
-        {/* Formation Pickers and Dual Pitch Layout */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
           
-          {/* Pitch A Column (xl:col-span-6) */}
           <div className="xl:col-span-6 space-y-4">
             <div className="flex items-center justify-between bg-[#0e100e] border border-white/10 p-3.5 font-mono text-xs">
               <span className="text-white/50 font-bold">FORMATION ALPHA</span>
@@ -134,7 +126,6 @@ export default function TacticalAnalyzer() {
             </div>
           </div>
 
-          {/* Pitch B Column (xl:col-span-6) */}
           <div className="xl:col-span-6 space-y-4">
             <div className="flex items-center justify-between bg-[#0e100e] border border-white/10 p-3.5 font-mono text-xs">
               <span className="text-white/50 font-bold">FORMATION BETA</span>
@@ -163,10 +154,7 @@ export default function TacticalAnalyzer() {
 
         </div>
 
-        {/* Tactical Metrics & Verdict Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
-          
-          {/* Column A: Metric Comparison (lg:col-span-7) */}
           <div className="lg:col-span-7 bg-[#0e100e] border border-white/10 p-6 space-y-5">
             <div className="flex items-center space-x-2 text-[10px] uppercase text-emerald-400 tracking-wider mb-2 font-mono">
               <ArrowRightLeft className="w-3.5 h-3.5" />
@@ -174,7 +162,6 @@ export default function TacticalAnalyzer() {
             </div>
 
             <div className="space-y-4 font-mono text-[10px]">
-              {/* Compactness */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center text-xs">
                   <span>Compactness</span>
@@ -193,7 +180,6 @@ export default function TacticalAnalyzer() {
                 </div>
               </div>
 
-              {/* Width */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center text-xs">
                   <span>Width</span>
@@ -212,7 +198,6 @@ export default function TacticalAnalyzer() {
                 </div>
               </div>
 
-              {/* Pressing Height */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center text-xs">
                   <span>Pressing Height</span>
@@ -231,7 +216,6 @@ export default function TacticalAnalyzer() {
                 </div>
               </div>
 
-              {/* Verticality */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center text-xs">
                   <span>Verticality</span>
@@ -252,10 +236,7 @@ export default function TacticalAnalyzer() {
             </div>
           </div>
 
-          {/* Column B: AI Clash Verdict & Vulnerability Warnings (lg:col-span-5) */}
           <div className="lg:col-span-5 space-y-6">
-            
-            {/* Tactical Clash Verdict */}
             <div className="bg-[#0e100e] border border-white/10 p-5 space-y-3 font-mono text-[10px]">
               <div className="flex items-center space-x-2 text-[10px] uppercase text-emerald-400 tracking-wider font-mono">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -266,7 +247,6 @@ export default function TacticalAnalyzer() {
               </p>
             </div>
 
-            {/* Shape Vulnerability warnings */}
             <div className="bg-[#0e100e] border border-white/10 p-5 space-y-3.5 font-mono text-[10px]">
               <div className="flex items-center space-x-2 text-[10px] uppercase text-emerald-400 tracking-wider">
                 <ShieldAlert className="w-3.5 h-3.5" />

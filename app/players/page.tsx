@@ -18,23 +18,19 @@ function ScoutingDatabaseContent() {
   const searchParams = useSearchParams();
   const { watchlist, addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist();
 
-  // Search, filtering, and sorting states
   const [searchQuery, setSearchQuery] = useState('');
   const [positionFilter, setPositionFilter] = useState<'All' | 'GK' | 'DF' | 'MF' | 'FW'>('All');
   const [clubFilter, setClubFilter] = useState<string>('All');
   const [sortBy, setSortBy] = useState<'rating-desc' | 'value-desc' | 'value-asc' | 'name-asc'>('rating-desc');
 
-  // Selected player detail drawer state
   const [selectedPlayer, setSelectedPlayer] = useState<ScoutingPlayer | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  // Sync search query from URL parameter (Command Palette integration)
   useEffect(() => {
     const urlSearch = searchParams.get('search');
     if (urlSearch) {
       setSearchQuery(urlSearch);
       
-      // If there is an exact match, open the drawer instantly
       const match = SCOUTED_PLAYERS.find(p => p.name.toLowerCase() === urlSearch.toLowerCase());
       if (match) {
         setSelectedPlayer(match);
@@ -43,13 +39,10 @@ function ScoutingDatabaseContent() {
     }
   }, [searchParams]);
 
-  // Extract unique clubs for filtering
   const allClubs = useMemo(() => {
     const clubs = new Set(SCOUTED_PLAYERS.map(p => p.club));
     return ['All', ...Array.from(clubs)];
   }, []);
-
-  // Filter and sort players
   const filteredAndSortedPlayers = useMemo(() => {
     let result = SCOUTED_PLAYERS.filter(p => {
       const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -63,7 +56,6 @@ function ScoutingDatabaseContent() {
       return matchesSearch && matchesPosition && matchesClub;
     });
 
-    // Sorting logic
     result.sort((a, b) => {
       if (sortBy === 'rating-desc') {
         const ratingA = Math.round((a.stats.pace + a.stats.dribbling + a.stats.passing + a.stats.shooting + a.stats.defending + a.stats.physical) / 6);
@@ -79,7 +71,6 @@ function ScoutingDatabaseContent() {
     return result;
   }, [searchQuery, positionFilter, clubFilter, sortBy]);
 
-  // Toggle watchlist state
   const handleToggleWatchlist = (player: ScoutingPlayer) => {
     const active = isInWatchlist(player.id);
     if (active) {
@@ -93,7 +84,6 @@ function ScoutingDatabaseContent() {
 
   return (
     <div className="space-y-8">
-      {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
         <div>
           <div className="flex items-center gap-2 mb-3">
@@ -109,10 +99,8 @@ function ScoutingDatabaseContent() {
         </div>
       </div>
 
-      {/* Filter / Search Console */}
       <div className="bg-[#0e100e] border border-white/10 p-5 rounded-none space-y-4 font-mono text-xs">
         <div className="flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-center">
-          {/* Search bar */}
           <div className="relative w-full lg:max-w-xs">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-white/40" />
             <input
@@ -124,7 +112,6 @@ function ScoutingDatabaseContent() {
             />
           </div>
 
-          {/* Position Filters */}
           <div className="flex flex-wrap gap-2 items-center w-full lg:w-auto">
             <span className="text-[9px] text-white/40 uppercase tracking-wider mr-2">Category:</span>
             {(['All', 'GK', 'DF', 'MF', 'FW'] as const).map((pos) => (
@@ -143,9 +130,7 @@ function ScoutingDatabaseContent() {
           </div>
         </div>
 
-        {/* Second Row: Clubs and Sorting */}
         <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center pt-3 border-t border-white/5">
-          {/* Club Filter */}
           <div className="flex items-center space-x-2 w-full sm:w-auto">
             <span className="text-[9px] text-white/40 uppercase tracking-wider">Club:</span>
             <select
@@ -159,7 +144,6 @@ function ScoutingDatabaseContent() {
             </select>
           </div>
 
-          {/* Sorting Select */}
           <div className="flex items-center space-x-2 w-full sm:w-auto justify-end">
             <span className="text-[9px] text-white/40 uppercase tracking-wider">Sort:</span>
             <div className="relative">
@@ -179,7 +163,6 @@ function ScoutingDatabaseContent() {
         </div>
       </div>
 
-      {/* Grid of Results */}
       {filteredAndSortedPlayers.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-stagger">
           {filteredAndSortedPlayers.map((player) => (
@@ -205,7 +188,6 @@ function ScoutingDatabaseContent() {
         </div>
       )}
 
-      {/* Detail Drawer */}
       <PlayerDetailDrawer
         isOpen={isDrawerOpen}
         player={selectedPlayer}

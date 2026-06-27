@@ -40,7 +40,6 @@ export default function TacticalControls({
 }: TacticalControlsProps) {
   return (
     <div className="bg-[#0e100e] border border-white/10 rounded-sm p-6 space-y-6" id="tactical-controls-panel">
-      {/* 1. Formation Selector */}
       <div className="space-y-3" id="formation-selector-group">
         <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/50 block">
           Select Tactical System
@@ -74,7 +73,6 @@ export default function TacticalControls({
         </div>
       </div>
 
-      {/* 2. Interactive Overlay Layers */}
       <div className="space-y-3" id="tactical-overlays-group">
         <div className="flex justify-between items-center">
           <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/50 flex items-center space-x-1.5">
@@ -118,7 +116,6 @@ export default function TacticalControls({
         </div>
       </div>
 
-      {/* 3. Match Scenario Simulations */}
       <div className="space-y-3" id="scenarios-group">
         <label className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/50 block">
           In-Game Scenario Simulations
@@ -157,7 +154,6 @@ export default function TacticalControls({
         </div>
       </div>
 
-      {/* 4. Sandbox Customizer Controls */}
       <div className="border-t border-white/10 pt-5 space-y-3" id="sandbox-controls">
         <div className="flex justify-between items-center">
           <div>

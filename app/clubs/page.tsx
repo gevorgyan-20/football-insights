@@ -16,16 +16,13 @@ import { INITIAL_TRANSFERS } from '../data/transfers';
 export default function ClubProfiles() {
   const [activeClubId, setActiveClubId] = useState<string>(CLUBS_DATA[0].id);
 
-  // Analyzer drawer state
   const [analyzerClub, setAnalyzerClub] = useState<ClubProfile | null>(null);
   const [isAnalyzerOpen, setIsAnalyzerOpen] = useState(false);
 
-  // Selected club object (right panel preview)
   const activeClub = useMemo(() => {
     return CLUBS_DATA.find(c => c.id === activeClubId) || CLUBS_DATA[0];
   }, [activeClubId]);
 
-  // Transfers related to the active club
   const clubTransfers = useMemo(() => {
     return INITIAL_TRANSFERS.filter(t =>
       t.newClub.toLowerCase() === activeClub.name.toLowerCase() ||
@@ -33,13 +30,11 @@ export default function ClubProfiles() {
     );
   }, [activeClub.name]);
 
-  // Open the analyzer drawer for a given club
   const handleAnalyze = (club: ClubProfile) => {
     setAnalyzerClub(club);
     setIsAnalyzerOpen(true);
   };
 
-  // Status badge styles helper (reused in right panel)
   const statusStyle = (status: ClubProfile['scoutStatus']) => {
     switch (status) {
       case 'Verified Elite':    return 'text-emerald-400 border-emerald-500/25 bg-emerald-950/10';
@@ -53,7 +48,6 @@ export default function ClubProfiles() {
     <AppShell>
       <div className="space-y-8">
 
-        {/* ── Page Header ── */}
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
           <div>
             <div className="flex items-center gap-2 mb-3">
@@ -71,10 +65,8 @@ export default function ClubProfiles() {
           </div>
         </div>
 
-        {/* ── Dashboard Grid ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-          {/* Left: Club Cards */}
           <div className="lg:col-span-7 space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-stagger">
               {CLUBS_DATA.map((club) => (
@@ -89,18 +81,13 @@ export default function ClubProfiles() {
             </div>
           </div>
 
-          {/* Right: Active Club Detail Panel */}
           <div className="lg:col-span-5 border-l border-white/10 lg:pl-10 space-y-8" id="club-analyzer-panel">
 
-            {/* Analyzer Card */}
             <div className="bg-[#0e100e] border border-white/10 p-6 space-y-6 relative overflow-hidden animate-border-glow">
-              {/* Club colour stripe */}
               <div
                 className="absolute top-0 left-0 w-full h-[3px] transition-colors duration-500"
                 style={{ backgroundColor: activeClub.colors.primary }}
               />
-
-              {/* Club Header */}
               <div className="flex justify-between items-start">
                 <div>
                   <span className={`px-2 py-0.5 border text-[8px] font-mono uppercase tracking-widest ${statusStyle(activeClub.scoutStatus)}`}>
@@ -120,13 +107,10 @@ export default function ClubProfiles() {
                   {activeClub.primaryFormation}
                 </div>
               </div>
-
-              {/* Bio */}
               <p className="text-[10px] font-mono text-white/60 leading-relaxed font-sans font-light">
                 {activeClub.bio}
               </p>
 
-              {/* Tactical Style Bars */}
               <div className="space-y-3 pt-4 border-t border-white/5">
                 <h4 className="text-[9.5px] font-mono text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
                   <TrendingUp className="w-3.5 h-3.5" />
@@ -150,7 +134,6 @@ export default function ClubProfiles() {
                 </div>
               </div>
 
-              {/* Strengths / Weaknesses row */}
               <div className="grid grid-cols-2 gap-3 pt-4 border-t border-white/5 font-mono text-[9px]">
                 <div className="space-y-1.5">
                   <h4 className="text-emerald-400 uppercase tracking-widest font-bold">Strengths</h4>
@@ -174,7 +157,6 @@ export default function ClubProfiles() {
                 </div>
               </div>
 
-              {/* Squad Depth Chart */}
               <div className="space-y-3 pt-4 border-t border-white/5">
                 <h4 className="text-[9.5px] font-mono text-emerald-400 uppercase tracking-widest">
                   Squad Depth Sector Ratings
@@ -197,7 +179,6 @@ export default function ClubProfiles() {
                 </div>
               </div>
 
-              {/* Summer Transfer Movements */}
               <div className="space-y-3 pt-4 border-t border-white/5 font-mono text-[10px]">
                 <h4 className="text-[9.5px] text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
                   <RefreshCw className="w-3.5 h-3.5" />
@@ -241,7 +222,6 @@ export default function ClubProfiles() {
                 )}
               </div>
 
-              {/* CTA — open full analyzer */}
               <button
                 onClick={() => handleAnalyze(activeClub)}
                 className="w-full mt-2 py-2.5 flex items-center justify-center gap-2 bg-emerald-950/30 hover:bg-emerald-500 hover:text-slate-950 text-emerald-400 border border-emerald-500/25 font-mono text-[10px] uppercase tracking-widest font-bold transition-all duration-200 cursor-pointer"
@@ -255,7 +235,6 @@ export default function ClubProfiles() {
         </div>
       </div>
 
-      {/* ── Squad Analyzer Drawer ── */}
       <ClubSquadAnalyzerDrawer
         isOpen={isAnalyzerOpen}
         club={analyzerClub}

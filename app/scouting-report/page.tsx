@@ -15,9 +15,6 @@ import {
   ArrowRight, BarChart2, Activity, Star, RefreshCw
 } from 'lucide-react';
 
-/* ─────────────────────────────────────
-   RADAR CHART COMPONENT
-───────────────────────────────────── */
 const RADAR_LABELS = ['Pace', 'Dribbling', 'Passing', 'Shooting', 'Defending', 'Physical'];
 const RADAR_KEYS: (keyof ScoutingPlayer['stats'])[] = ['pace', 'dribbling', 'passing', 'shooting', 'defending', 'physical'];
 
@@ -81,7 +78,6 @@ function RadarChart({
 
   return (
     <svg ref={ref} width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="overflow-visible">
-      {/* Grid rings */}
       {levels.map(level => {
         const r = (level / 100) * maxR;
         const pts = Array.from({ length: n }, (_, i) => polarToCartesian(cx, cy, r, i, n));
@@ -96,7 +92,6 @@ function RadarChart({
         );
       })}
 
-      {/* Axis spokes */}
       {Array.from({ length: n }, (_, i) => {
         const outer = polarToCartesian(cx, cy, maxR, i, n);
         return (
@@ -110,7 +105,6 @@ function RadarChart({
         );
       })}
 
-      {/* Compare player polygon (behind) */}
       {compareValues && (
         <polygon
           points={buildPolygonPoints(cx, cy, maxR, compareValues)}
@@ -121,7 +115,6 @@ function RadarChart({
         />
       )}
 
-      {/* Primary player polygon */}
       <polygon
         points={buildPolygonPoints(cx, cy, maxR, primaryValues)}
         fill="rgba(16,185,129,0.15)"
@@ -130,7 +123,6 @@ function RadarChart({
         strokeLinejoin="round"
       />
 
-      {/* Primary player dots */}
       {primaryValues.map((v, i) => {
         const r = (v / 100) * maxR;
         const pt = polarToCartesian(cx, cy, r, i, n);
@@ -141,7 +133,6 @@ function RadarChart({
         );
       })}
 
-      {/* Compare player dots */}
       {compareValues && compareValues.map((v, i) => {
         const r = (v / 100) * maxR;
         const pt = polarToCartesian(cx, cy, r, i, n);
@@ -152,7 +143,6 @@ function RadarChart({
         );
       })}
 
-      {/* Axis labels */}
       {RADAR_LABELS.map((label, i) => {
         const pt = polarToCartesian(cx, cy, maxR + 18, i, n);
         const anchor =
@@ -172,15 +162,11 @@ function RadarChart({
         );
       })}
 
-      {/* Center dot */}
       <circle cx={cx} cy={cy} r={2} fill="rgba(255,255,255,0.2)" />
     </svg>
   );
 }
 
-/* ─────────────────────────────────────
-   ANIMATED STAT BAR
-───────────────────────────────────── */
 function StatBar({ label, value, color = '#10b981', delay = 0 }: {
   label: string; value: number; color?: string; delay?: number;
 }) {
@@ -212,9 +198,6 @@ function StatBar({ label, value, color = '#10b981', delay = 0 }: {
   );
 }
 
-/* ─────────────────────────────────────
-   PLAYER SELECTOR CARD
-───────────────────────────────────── */
 const CAT_COLORS: Record<string, string> = {
   GK: '#f59e0b',
   DF: '#3b82f6',
@@ -246,7 +229,6 @@ function PlayerSelectorCard({
           : 'border-white/8 bg-[#0a0b0a] hover:border-white/18 hover:bg-white/[0.03]'
       }`}
     >
-      {/* Top accent */}
       <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ backgroundColor: color }} />
 
       <div className="flex justify-between items-start mb-2">
@@ -271,9 +253,6 @@ function PlayerSelectorCard({
   );
 }
 
-/* ─────────────────────────────────────
-   PRINT STYLES
-───────────────────────────────────── */
 const PRINT_STYLE = `
   @media print {
     header, nav, footer, .no-print { display: none !important; }
@@ -282,9 +261,6 @@ const PRINT_STYLE = `
   }
 `;
 
-/* ─────────────────────────────────────
-   MAIN PAGE
-───────────────────────────────────── */
 export default function ScoutingReportPage() {
   const [selectedId, setSelectedId] = useState<string>(SCOUTED_PLAYERS[10]?.id ?? SCOUTED_PLAYERS[0].id);
   const [compareId, setCompareId] = useState<string | null>(null);
@@ -295,7 +271,6 @@ export default function ScoutingReportPage() {
   const [mounted, setMounted] = useState(false);
   const selectorRef = useRef<HTMLDivElement>(null);
 
-  // Client-only mount
   useEffect(() => { setMounted(true); }, []);
 
   const player = useMemo(
@@ -321,7 +296,6 @@ export default function ScoutingReportPage() {
     [categoryFilter, searchQuery]
   );
 
-  // Close selector on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (selectorRef.current && !selectorRef.current.contains(e.target as Node)) {
@@ -349,7 +323,6 @@ export default function ScoutingReportPage() {
 
       <div className="space-y-8">
 
-        {/* ── Page Header ── */}
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4 no-print">
           <div>
             <div className="flex items-center gap-2 mb-3">
@@ -367,7 +340,6 @@ export default function ScoutingReportPage() {
             </p>
           </div>
           <div className="flex items-center gap-3">
-            {/* Compare mode toggle */}
             <button
               onClick={() => { setCompareMode(m => !m); if (compareMode) setCompareId(null); }}
               className={`flex items-center gap-2 px-4 py-2 border font-mono text-[9px] uppercase tracking-widest font-bold transition-all cursor-pointer ${
@@ -384,13 +356,8 @@ export default function ScoutingReportPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-          {/* ══════════════════════════
-              LEFT: Player Grid Selector
-          ══════════════════════════ */}
           <div className="lg:col-span-4 space-y-4 no-print">
-            {/* Filters */}
             <div className="flex flex-col gap-2">
-              {/* Search */}
               <input
                 type="text"
                 value={searchQuery}
@@ -398,7 +365,6 @@ export default function ScoutingReportPage() {
                 placeholder="Search player or club…"
                 className="w-full bg-black/40 border border-white/8 px-3 py-2 text-[10px] font-mono text-white/70 placeholder-white/25 focus:outline-none focus:border-emerald-500/50 uppercase tracking-wider"
               />
-              {/* Category filter */}
               <div className="flex gap-1">
                 {['ALL', 'GK', 'DF', 'MF', 'FW'].map(cat => (
                   <button
@@ -416,7 +382,6 @@ export default function ScoutingReportPage() {
               </div>
             </div>
 
-            {/* Player grid */}
             <div className="text-[8px] font-mono text-white/25 uppercase tracking-widest">
               {filteredPlayers.length} players · {compareMode ? 'Click to compare' : 'Click to select'}
             </div>
@@ -432,7 +397,6 @@ export default function ScoutingReportPage() {
               ))}
             </div>
 
-            {/* Compare legend */}
             {compareMode && (
               <div className="space-y-1.5 pt-2 border-t border-white/5 text-[8px] font-mono uppercase tracking-widest">
                 <div className="flex items-center gap-2">
@@ -452,9 +416,6 @@ export default function ScoutingReportPage() {
             )}
           </div>
 
-          {/* ══════════════════════════
-              RIGHT: Scouting Report
-          ══════════════════════════ */}
           <div className="lg:col-span-8 print-panel">
             <AnimatePresence mode="wait">
               <motion.div
@@ -465,13 +426,10 @@ export default function ScoutingReportPage() {
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className="space-y-6"
               >
-
-                {/* ── Report Header Card ── */}
                 <div
                   className="border border-white/10 bg-[#0a0b0a] relative overflow-hidden"
                   style={{ borderTopColor: accentColor, borderTopWidth: 3 }}
                 >
-                  {/* Background glow */}
                   <div
                     className="absolute -top-20 -right-20 w-64 h-64 rounded-full blur-3xl pointer-events-none"
                     style={{ backgroundColor: `${accentColor}08` }}
@@ -480,7 +438,6 @@ export default function ScoutingReportPage() {
                   <div className="p-6 relative z-10">
                     <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                       <div>
-                        {/* Category badge */}
                         <div className="flex items-center gap-2 mb-2">
                           <span
                             className="text-[9px] font-mono px-2 py-0.5 font-bold uppercase border tracking-widest"
@@ -493,12 +450,9 @@ export default function ScoutingReportPage() {
                           </span>
                         </div>
 
-                        {/* Player name */}
                         <h1 className="text-4xl font-serif italic text-white uppercase leading-none mb-1">
                           {player.name}
                         </h1>
-
-                        {/* Meta info */}
                         <div className="flex flex-wrap gap-4 mt-3 text-[9px] font-mono text-white/45 uppercase">
                           <span className="flex items-center gap-1">
                             <Shield className="w-3 h-3 text-white/25" />{player.club}
@@ -512,7 +466,6 @@ export default function ScoutingReportPage() {
                         </div>
                       </div>
 
-                      {/* OVR Badge */}
                       <div className="flex flex-col items-center gap-1 shrink-0">
                         <div
                           className="w-20 h-20 flex flex-col items-center justify-center border-2"
@@ -532,10 +485,7 @@ export default function ScoutingReportPage() {
                   </div>
                 </div>
 
-                {/* ── Radar + Stats Row ── */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                  {/* Radar Chart */}
                   <div className="border border-white/8 bg-[#0a0b0a] p-6">
                     <div className="text-[9px] font-mono uppercase tracking-widest text-white/40 mb-4 flex items-center gap-1.5">
                       <Activity className="w-3 h-3 text-emerald-400" />
@@ -557,8 +507,6 @@ export default function ScoutingReportPage() {
                       </div>
                     )}
                   </div>
-
-                  {/* Stat bars */}
                   <div className="border border-white/8 bg-[#0a0b0a] p-6 space-y-4">
                     <div className="text-[9px] font-mono uppercase tracking-widest text-white/40 flex items-center gap-1.5">
                       <BarChart2 className="w-3 h-3 text-emerald-400" />
@@ -576,7 +524,6 @@ export default function ScoutingReportPage() {
                       ))}
                     </div>
 
-                    {/* Compare stat diff if active */}
                     {comparePlayer && (
                       <div className="pt-3 mt-3 border-t border-white/5 space-y-2">
                         <div className="text-[8px] font-mono uppercase tracking-widest text-purple-400 mb-2">
@@ -598,7 +545,6 @@ export default function ScoutingReportPage() {
                   </div>
                 </div>
 
-                {/* ── Tactical Profile ── */}
                 <div className="border border-white/8 bg-[#0a0b0a] p-6">
                   <div className="text-[9px] font-mono uppercase tracking-widest text-white/40 mb-4 flex items-center gap-1.5">
                     <Target className="w-3 h-3 text-emerald-400" />
@@ -647,7 +593,6 @@ export default function ScoutingReportPage() {
                   </div>
                 </div>
 
-                {/* ── Scouting Grade ── */}
                 <div className="border border-white/8 bg-[#0a0b0a] p-6">
                   <div className="text-[9px] font-mono uppercase tracking-widest text-white/40 mb-4 flex items-center gap-1.5">
                     <Award className="w-3 h-3 text-emerald-400" />
@@ -679,7 +624,6 @@ export default function ScoutingReportPage() {
                     })}
                   </div>
 
-                  {/* Overall verdict */}
                   <div className="mt-4 pt-4 border-t border-white/5 flex items-center justify-between">
                     <div>
                       <div className="text-[8px] font-mono uppercase tracking-widest text-white/25 mb-1">Scout Verdict</div>
@@ -702,7 +646,6 @@ export default function ScoutingReportPage() {
                   </div>
                 </div>
 
-                {/* ── Compare CTA (if compare mode but no player) ── */}
                 {compareMode && !comparePlayer && (
                   <motion.div
                     initial={{ opacity: 0 }}
@@ -716,7 +659,6 @@ export default function ScoutingReportPage() {
                   </motion.div>
                 )}
 
-                {/* Report footer */}
                 <div className="flex items-center justify-between text-[8px] font-mono uppercase tracking-widest text-white/20 pt-2 border-t border-white/5">
                   <span>PITCHDECK Intelligence Engine • 2025-26 Season Data</span>
                   {mounted && (

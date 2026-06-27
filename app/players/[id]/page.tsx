@@ -18,9 +18,6 @@ import {
   TrendingUp, BarChart2, Activity, Play, Plus, Check, Heart
 } from 'lucide-react';
 
-/* ─────────────────────────────────────
-   SVG RADAR CHART FOR SINGLE PROFILE
-───────────────────────────────────── */
 const RADAR_LABELS = ['Pace', 'Dribbling', 'Passing', 'Shooting', 'Defending', 'Physical'];
 const RADAR_KEYS: (keyof ScoutingPlayer['stats'])[] = ['pace', 'dribbling', 'passing', 'shooting', 'defending', 'physical'];
 
@@ -69,7 +66,6 @@ function ProfileRadarChart({ player, size = 300 }: { player: ScoutingPlayer; siz
 
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="overflow-visible mx-auto">
-      {/* Grid rings */}
       {levels.map(level => {
         const r = (level / 100) * maxR;
         const pts = Array.from({ length: n }, (_, i) => polarToCartesian(cx, cy, r, i, n));
@@ -84,7 +80,6 @@ function ProfileRadarChart({ player, size = 300 }: { player: ScoutingPlayer; siz
         );
       })}
 
-      {/* Axis spokes */}
       {Array.from({ length: n }, (_, i) => {
         const outer = polarToCartesian(cx, cy, maxR, i, n);
         return (
@@ -98,7 +93,6 @@ function ProfileRadarChart({ player, size = 300 }: { player: ScoutingPlayer; siz
         );
       })}
 
-      {/* Radar polygon */}
       <polygon
         points={buildPolygonPoints(cx, cy, maxR, values)}
         fill="rgba(16,185,129,0.12)"
@@ -107,7 +101,6 @@ function ProfileRadarChart({ player, size = 300 }: { player: ScoutingPlayer; siz
         strokeLinejoin="round"
       />
 
-      {/* Attribute dots */}
       {values.map((v, i) => {
         const r = (v / 100) * maxR;
         const pt = polarToCartesian(cx, cy, r, i, n);
@@ -119,7 +112,6 @@ function ProfileRadarChart({ player, size = 300 }: { player: ScoutingPlayer; siz
         );
       })}
 
-      {/* Labels */}
       {RADAR_LABELS.map((label, i) => {
         const pt = polarToCartesian(cx, cy, maxR + 24, i, n);
         const anchor = pt.x < cx - 5 ? 'end' : pt.x > cx + 5 ? 'start' : 'middle';
@@ -141,9 +133,6 @@ function ProfileRadarChart({ player, size = 300 }: { player: ScoutingPlayer; siz
   );
 }
 
-/* ─────────────────────────────────────
-   COLOR SCALE BY VALUE
-───────────────────────────────────── */
 const CAT_COLORS: Record<string, string> = {
   GK: '#f59e0b',
   DF: '#3b82f6',
@@ -157,7 +146,6 @@ export default function PlayerProfilePage() {
   const { watchlist, addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist();
   const [imageExists, setImageExists] = useState(false);
 
-  // Auto detect if the image actually exists/renders
   useEffect(() => {
     if (player?.imageUrl) {
       const img = new Image();
@@ -191,7 +179,6 @@ export default function PlayerProfilePage() {
     <AppShell>
       <div className="space-y-8 max-w-5xl mx-auto">
         
-        {/* Navigation / Back CTA */}
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <Link
             href="/players"
@@ -213,10 +200,8 @@ export default function PlayerProfilePage() {
           </button>
         </div>
 
-        {/* Hero Section */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
           
-          {/* Left: Player Picture Box */}
           <div className="md:col-span-5 flex flex-col">
             <div className="border border-white/10 bg-[#0c0d0c] relative aspect-[4/5] w-full flex-1 flex flex-col items-center justify-center overflow-hidden group">
               {imageExists ? (
@@ -243,7 +228,6 @@ export default function PlayerProfilePage() {
                 </div>
               )}
 
-              {/* Position and rating badge floating */}
               <div className="absolute top-4 left-4 z-10 flex gap-2">
                 <span
                   className="text-[9px] font-mono font-bold px-2 py-0.5 border"
@@ -256,7 +240,6 @@ export default function PlayerProfilePage() {
                 </span>
               </div>
 
-              {/* Large OVR card badge floating bottom right */}
               <div
                 className="absolute bottom-4 right-4 z-10 w-16 h-16 border flex flex-col items-center justify-center backdrop-blur-md"
                 style={{ borderColor: accentColor, backgroundColor: '#070808cc' }}
@@ -267,7 +250,6 @@ export default function PlayerProfilePage() {
             </div>
           </div>
 
-          {/* Right: Primary Bio Details */}
           <div className="md:col-span-7 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div>
@@ -277,7 +259,6 @@ export default function PlayerProfilePage() {
                 </h1>
               </div>
 
-              {/* Key Bio Stats Table Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
                   { icon: Shield, label: 'Club', value: player.club },
@@ -297,7 +278,6 @@ export default function PlayerProfilePage() {
                 ))}
               </div>
 
-              {/* Personal Details Row */}
               <div className="border border-white/8 bg-[#0a0b0a] p-5 space-y-4 font-mono text-xs">
                 <h4 className="text-[9px] text-white/40 uppercase tracking-widest border-b border-white/5 pb-1.5 flex items-center gap-1.5">
                   <Activity className="w-3.5 h-3.5 text-emerald-400" />
@@ -323,7 +303,6 @@ export default function PlayerProfilePage() {
                 </div>
               </div>
 
-              {/* Scout Assessment */}
               <div className="space-y-2">
                 <h4 className="text-[9px] font-mono text-white/40 uppercase tracking-widest border-b border-white/5 pb-1">Scout Assessment</h4>
                 <p className="text-xs font-sans text-white/60 leading-relaxed font-light">
@@ -332,7 +311,6 @@ export default function PlayerProfilePage() {
               </div>
             </div>
 
-            {/* View Scouting Report Link CTA */}
             <div className="pt-4 border-t border-white/5 flex flex-col sm:flex-row gap-3">
               <Link
                 href={`/scouting-report?search=${encodeURIComponent(player.name)}`}
@@ -350,10 +328,8 @@ export default function PlayerProfilePage() {
           </div>
         </div>
 
-        {/* Stats Radar and Detailed Metrics Row */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch pt-4">
           
-          {/* Radar Chart */}
           <div className="md:col-span-5 border border-white/8 bg-[#0a0b0a] p-6 flex flex-col justify-center">
             <h4 className="text-[9px] font-mono text-white/40 uppercase tracking-widest mb-6 flex items-center gap-1.5">
               <BarChart2 className="w-3.5 h-3.5 text-emerald-400" />
@@ -362,7 +338,6 @@ export default function PlayerProfilePage() {
             <ProfileRadarChart player={player} size={260} />
           </div>
 
-          {/* Detailed Skill Bars */}
           <div className="md:col-span-7 border border-white/8 bg-[#0a0b0a] p-6 space-y-5">
             <h4 className="text-[9px] font-mono text-white/40 uppercase tracking-widest border-b border-white/5 pb-2 flex items-center gap-1.5">
               <Target className="w-3.5 h-3.5 text-emerald-400" />
@@ -387,7 +362,6 @@ export default function PlayerProfilePage() {
               ))}
             </div>
 
-            {/* Tactical Instructions Box */}
             <div className="bg-white/[0.015] border border-white/5 p-4 space-y-2 mt-4">
               <h5 className="text-[8px] font-mono text-emerald-400 uppercase tracking-widest font-bold">Coach Instructions Ledger</h5>
               <p className="text-[11px] font-sans text-white/70 italic leading-relaxed font-light">

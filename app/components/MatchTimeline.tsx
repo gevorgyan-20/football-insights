@@ -31,21 +31,18 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
   const cardRefs = useRef<Map<string, HTMLDivElement | null>>(new Map());
   const [activeEventId, setActiveEventId] = useState<string>(events[0]?.id || '');
 
-  // 1. Hook up Framer Motion scroll tracking of the local scrolling container
   const { scrollYProgress } = useScroll({
     container: containerRef,
   });
 
-  // Transform scroll progress to animate height scale of the vertical tracking line
   const scaleYProgress = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
-  // 2. Track which card is closest to the middle of the scrolling viewport
   useEffect(() => {
     const handleScroll = () => {
       if (!containerRef.current) return;
       const container = containerRef.current;
       const containerRect = container.getBoundingClientRect();
-      const containerCenter = containerRect.top + containerRect.height / 2.2; // slightly above dead center for better responsiveness
+      const containerCenter = containerRect.top + containerRect.height / 2.2; 
 
       let closestId = '';
       let minDistance = Infinity;
@@ -75,7 +72,6 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
     const containerEl = containerRef.current;
     if (containerEl) {
       containerEl.addEventListener('scroll', handleScroll);
-      // Trigger initial calculation
       setTimeout(handleScroll, 100);
     }
 
@@ -86,7 +82,6 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
     };
   }, [events, activeEventId, onEventFocus]);
 
-  // Helper icons representing event types
   const getEventIcon = (type: MatchEvent['eventType']) => {
     switch (type) {
       case 'kickoff': return <Play className="w-4.5 h-4.5 text-white" />;
@@ -99,7 +94,6 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
     }
   };
 
-  // Helper styles for focused card border/background
   const getCardStatusClass = (id: string) => {
     if (id === activeEventId) {
       return 'border-emerald-500/40 bg-emerald-950/10 shadow-[0_4px_30px_rgba(16,185,129,0.06)]';
@@ -109,7 +103,6 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
 
   return (
     <div className="w-full flex flex-col h-full" id="match-timeline-story-component">
-      {/* Scroll instructions overlay */}
       <div className="flex justify-between items-center mb-4 text-[10px] font-mono text-white/40 uppercase tracking-widest border-b border-white/5 pb-2">
         <span className="flex items-center gap-1.5">
           <Clock className="w-3.5 h-3.5 text-emerald-400" />
@@ -120,7 +113,6 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
         </span>
       </div>
 
-      {/* Outer scroll container */}
       <div 
         ref={containerRef}
         className="flex-grow overflow-y-auto pr-2 space-y-8 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent select-none"
@@ -128,10 +120,8 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
         id="timeline-scroll-viewport"
       >
         <div className="relative pl-8 md:pl-12 pb-16 pt-4" id="timeline-inner-container">
-          {/* Base Background Track Line */}
           <div className="absolute left-4 md:left-6 top-0 bottom-0 w-[2px] bg-white/[0.05]" />
 
-          {/* Dynamic Scroll-Driven Glowing Tracking Line */}
           <motion.div 
             style={{ 
               scaleY: scaleYProgress, 
@@ -140,7 +130,6 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
             className="absolute left-4 md:left-6 top-0 bottom-0 w-[2px] bg-gradient-to-b from-emerald-500 via-emerald-400 to-emerald-600 shadow-[0_0_10px_rgba(52,211,153,0.5)]" 
           />
 
-          {/* Timeline Cards Stack */}
           {events.map((evt, idx) => {
             const isFocused = evt.id === activeEventId;
 
@@ -151,7 +140,6 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
                 className="relative mb-12 last:mb-0"
                 id={`timeline-node-${evt.id}`}
               >
-                {/* Left Absolute Node Dot Indicator */}
                 <div className="absolute -left-[32px] md:-left-[44px] top-4 z-20 flex items-center justify-center">
                   <motion.div
                     animate={{
@@ -167,7 +155,6 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
                   </motion.div>
                 </div>
 
-                {/* Main Card with staggered reveal on view entry */}
                 <motion.div
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -178,14 +165,11 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
                   onClick={() => {
                     setActiveEventId(evt.id);
                     onEventFocus(evt.tacticalStateId);
-                    // scroll to centered element smoothly
                     cardRefs.current.get(evt.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                   }}
                 >
-                  {/* Top Header details */}
                   <div className="flex justify-between items-start gap-2 mb-2.5">
                     <div>
-                      {/* Minute Tag */}
                       <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-2.5 py-1.5 border border-emerald-500/20">
                         MIN {evt.minute}'
                       </span>
@@ -194,23 +178,19 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
                       </span>
                     </div>
 
-                    {/* Active State / Mode pill */}
                     <span className="text-[8px] font-mono uppercase tracking-[0.15em] bg-white/5 border border-white/10 px-2 py-0.5 text-white/60">
                       Shape: {evt.tacticalStateId}
                     </span>
                   </div>
 
-                  {/* Title */}
                   <h3 className="text-xl font-serif text-white group-hover:text-emerald-400 transition-colors leading-tight mb-2">
                     {evt.title}
                   </h3>
 
-                  {/* Description */}
                   <p className="text-xs text-slate-300 leading-relaxed font-sans mb-3 font-light">
                     {evt.description}
                   </p>
 
-                  {/* Sync Indicator/Feedback */}
                   <div className="flex justify-between items-center text-[9px] font-mono border-t border-white/5 pt-3">
                     <span className="text-white/30 uppercase tracking-wider">
                       Side: <strong className="text-white/60 font-bold">{evt.side === 'left' ? 'REAL MADRID' : 'MANCHESTER CITY'}</strong>
@@ -223,7 +203,6 @@ export default function MatchTimeline({ events, onEventFocus }: MatchTimelinePro
                     )}
                   </div>
 
-                  {/* Corner Accent Glow */}
                   {isFocused && (
                     <div className="absolute top-0 right-0 w-8 h-8 bg-gradient-to-bl from-emerald-500/10 to-transparent pointer-events-none" />
                   )}

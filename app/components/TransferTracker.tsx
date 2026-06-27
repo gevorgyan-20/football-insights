@@ -33,14 +33,12 @@ interface TransferTrackerProps {
 export default function TransferTracker({ initialTransfers }: TransferTrackerProps) {
   const [transfers, setTransfers] = useState<PlayerTransfer[]>(initialTransfers);
   
-  // Search, filter, and sorting states
   const [searchQuery, setSearchQuery] = useState('');
   const [positionFilter, setPositionFilter] = useState<'All' | 'Goalkeeper' | 'Defender' | 'Midfielder' | 'Forward'>('All');
   const [sortBy, setSortBy] = useState<'fee-desc' | 'fee-asc' | 'age-asc' | 'age-desc'>('fee-desc');
   const [statusFilter, setStatusFilter] = useState<'All' | 'Confirmed' | 'Negotiating' | 'Rumor'>('All');
   const [groupByClub, setGroupByClub] = useState(false);
 
-  // New transfer modal/drawer state
   const [isAdding, setIsAdding] = useState(false);
   const [newTransfer, setNewTransfer] = useState({
     name: '',
@@ -55,7 +53,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
   });
   const [formError, setFormError] = useState('');
 
-  // Handle addition of a transfer
   const handleAddTransfer = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTransfer.name || !newTransfer.fee || !newTransfer.previousClub || !newTransfer.newClub || !newTransfer.age) {
@@ -93,14 +90,12 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
 
     setTransfers(prev => [transferObj, ...prev]);
     
-    // Trigger scouting toast notification
     triggerScoutingToast(
       'Transfer Registered', 
       `${transferObj.name} signed by ${transferObj.newClub} for €${transferObj.fee}M.`, 
       'success'
     );
 
-    // Reset form and close
     setNewTransfer({
       name: '',
       fee: '',
@@ -116,7 +111,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
     setIsAdding(false);
   };
 
-  // Helper colors for positions
   const getPositionBadgeClass = (pos: PlayerTransfer['position']) => {
     switch (pos) {
       case 'Goalkeeper': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
@@ -127,7 +121,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
     }
   };
 
-  // Helper colors for deal status
   const getStatusBadgeClass = (status?: PlayerTransfer['status']) => {
     switch (status) {
       case 'Confirmed': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30';
@@ -137,13 +130,11 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
     }
   };
 
-  // Calculate live summary stats based on current visible/all transfers
   const metrics = useMemo(() => {
     const totalExpenditure = transfers.reduce((acc, t) => acc + t.fee, 0);
     const averageAge = transfers.length ? parseFloat((transfers.reduce((acc, t) => acc + t.age, 0) / transfers.length).toFixed(1)) : 0;
     const confirmedCount = transfers.filter(t => t.status === 'Confirmed').length;
     
-    // Most expensive transfer
     const topTransfer = transfers.length ? [...transfers].sort((a, b) => b.fee - a.fee)[0] : null;
 
     return {
@@ -154,7 +145,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
     };
   }, [transfers]);
 
-  // Calculate spending by position category
   const spendingByPosition = useMemo(() => {
     const summary = {
       Goalkeeper: 0,
@@ -170,7 +160,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
     return summary;
   }, [transfers]);
 
-  // Filter and sort the array
   const filteredAndSortedTransfers = useMemo(() => {
     let result = transfers.filter(item => {
       const matchesSearch = 
@@ -184,7 +173,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
       return matchesSearch && matchesPosition && matchesStatus;
     });
 
-    // Sort
     result.sort((a, b) => {
       if (sortBy === 'fee-desc') return b.fee - a.fee;
       if (sortBy === 'fee-asc') return a.fee - b.fee;
@@ -196,7 +184,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
     return result;
   }, [transfers, searchQuery, positionFilter, statusFilter, sortBy]);
 
-  // Group transfers by newClub
   const transfersGroupedByClub = useMemo(() => {
     const groups: { [club: string]: PlayerTransfer[] } = {};
     filteredAndSortedTransfers.forEach(t => {
@@ -208,7 +195,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
     return groups;
   }, [filteredAndSortedTransfers]);
 
-  // Reusable card renderer to avoid duplicate JSX
   const renderTransferCard = (item: PlayerTransfer) => {
     return (
       <motion.div
@@ -229,13 +215,10 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
         }}
         className="bg-[#0e100e] border border-white/10 p-5 rounded-sm flex flex-col justify-between relative group h-64"
       >
-        {/* Background layout hint */}
         <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-white/[0.02] to-transparent pointer-events-none" />
 
-        {/* Card Top Header */}
         <div className="space-y-2">
           <div className="flex justify-between items-start">
-            {/* Position and Age Tag */}
             <span className={`px-2 py-0.5 rounded-sm text-[8px] font-mono uppercase tracking-widest border ${getPositionBadgeClass(item.position)}`}>
               {item.position}
             </span>
@@ -244,9 +227,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
             </span>
           </div>
 
-          {/* Player Name and Nationality */}
           <div className="pt-1.5 flex items-center space-x-3">
-            {/* Circle avatar logo */}
             <div className="w-9 h-9 bg-black border border-white/10 flex items-center justify-center font-mono text-xs text-emerald-400 font-bold">
               {item.imageUrl || item.name.slice(0,2).toUpperCase()}
             </div>
@@ -264,7 +245,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
           </div>
         </div>
 
-        {/* Deal Transfer Path (Previous Club -> New Club) */}
         <div className="py-4 border-y border-white/5 space-y-1.5 font-sans">
           <div className="flex justify-between items-center">
             <span className="text-[10px] text-white/40 uppercase font-mono tracking-wider">From</span>
@@ -279,7 +259,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
           </div>
         </div>
 
-        {/* Fee display and Status Indicator */}
         <div className="pt-3 flex items-center justify-between">
           <div className="flex flex-col">
             <span className="text-[8px] font-mono text-white/35 uppercase tracking-widest">Acquisition Fee</span>
@@ -288,7 +267,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
             </span>
           </div>
 
-          {/* Status */}
           <div className="flex flex-col items-end">
             <span className="text-[8px] font-mono text-white/35 uppercase tracking-widest mb-1">Status</span>
             <span className={`px-2 py-0.5 rounded-sm text-[8px] font-mono uppercase tracking-widest border ${getStatusBadgeClass(item.status)}`}>
@@ -302,7 +280,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
 
   return (
     <div className="w-full space-y-8" id="transfer-market-ledger-dashboard">
-      {/* 1. Header Area with dynamic count */}
       <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
         <div>
           <div className="flex items-center gap-2 mb-3">
@@ -318,7 +295,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
           </p>
         </div>
 
-        {/* Action Button */}
         <div>
           <button
             onClick={() => setIsAdding(true)}
@@ -331,7 +307,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
         </div>
       </div>
 
-      {/* 2. Top Metric Analytics Bento Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="ledger-stats-strip">
         <div className="bg-[#0e100e] border border-white/10 p-5 rounded-sm relative overflow-hidden flex flex-col justify-between h-28">
           <span className="text-[9px] font-mono tracking-widest text-white/50 uppercase">Total Verified Outlay</span>
@@ -394,7 +369,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
         </div>
       </div>
 
-      {/* 2.1. Spending Analytics Bar Block */}
       <div className="bg-[#0e100e] border border-white/10 p-5 rounded-none grid grid-cols-1 md:grid-cols-12 gap-6">
         <div className="md:col-span-3 flex flex-col justify-center">
           <span className="text-[9px] font-mono tracking-widest text-emerald-400 uppercase">Capital Distribution</span>
@@ -432,11 +406,9 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
         </div>
       </div>
 
-      {/* 3. Interactive Filtering and Sorting Controls Console */}
       <div className="bg-[#0e100e] border border-white/10 p-5 rounded-sm space-y-4" id="ledger-controls-panel">
         <div className="flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-center">
           
-          {/* Search bar */}
           <div className="relative w-full lg:max-w-xs">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-white/40" />
             <input
@@ -448,7 +420,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
             />
           </div>
 
-          {/* Position Filters */}
           <div className="flex flex-wrap gap-2 items-center w-full lg:w-auto">
             <span className="text-[9px] font-mono text-white/40 uppercase tracking-wider mr-2 hidden sm:inline">Position:</span>
             {(['All', 'Goalkeeper', 'Defender', 'Midfielder', 'Forward'] as const).map((pos) => (
@@ -467,9 +438,7 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
           </div>
         </div>
 
-        {/* Second row of filters */}
         <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center pt-3 border-t border-white/5">
-          {/* Status Filter */}
           <div className="flex flex-wrap gap-2 items-center">
             <span className="text-[9px] font-mono text-white/40 uppercase tracking-wider mr-2">Deal Status:</span>
             {(['All', 'Confirmed', 'Negotiating', 'Rumor'] as const).map((st) => (
@@ -487,7 +456,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
             ))}
           </div>
 
-          {/* Sorting & Grouping */}
           <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto justify-end">
             <div className="flex items-center space-x-2">
               <span className="text-[9px] font-mono text-white/40 uppercase tracking-wider">Group:</span>
@@ -523,7 +491,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
         </div>
       </div>
 
-      {/* 4. The Main Grid Area */}
       <AnimatePresence mode="wait">
         {filteredAndSortedTransfers.length > 0 ? (
           groupByClub ? (
@@ -579,7 +546,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
         )}
       </AnimatePresence>
 
-      {/* 5. Register Deal Modal overlay */}
       <AnimatePresence>
         {isAdding && (
           <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
@@ -590,7 +556,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
               className="bg-[#0A0A0A] border border-white/10 p-6 md:p-8 max-w-lg w-full relative rounded-none shadow-2xl"
               id="register-deal-modal"
             >
-              {/* Close Button */}
               <button
                 onClick={() => {
                   setIsAdding(false);
@@ -618,7 +583,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
               )}
 
               <form onSubmit={handleAddTransfer} className="space-y-4 font-mono text-xs">
-                {/* Player Name */}
                 <div className="space-y-1.5">
                   <label className="text-white/60 uppercase tracking-wider block">Player Name *</label>
                   <input
@@ -631,7 +595,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
                   />
                 </div>
 
-                {/* Split Row for Age and Position */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-white/60 uppercase tracking-wider block">Age *</label>
@@ -659,7 +622,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
                   </div>
                 </div>
 
-                {/* Split Row for From and To clubs */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-white/60 uppercase tracking-wider block">Previous Club *</label>
@@ -685,7 +647,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
                   </div>
                 </div>
 
-                {/* Split Row for Fee and Nationality */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-white/60 uppercase tracking-wider block">Transfer Fee (€ Millions) *</label>
@@ -711,7 +672,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
                   </div>
                 </div>
 
-                {/* Deal Status and Market Value */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-white/60 uppercase tracking-wider block">Deal Status</label>
@@ -737,7 +697,6 @@ export default function TransferTracker({ initialTransfers }: TransferTrackerPro
                   </div>
                 </div>
 
-                {/* Actions */}
                 <div className="pt-4 flex justify-end space-x-3">
                   <button
                     type="button"

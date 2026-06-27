@@ -15,7 +15,6 @@ import {
   Eye, Target, Award, Clock, Star, Play
 } from 'lucide-react';
 
-/* ─── Animated number counter ─── */
 function AnimatedCounter({ target, suffix = '', prefix = '', duration = 2000 }: {
   target: number; suffix?: string; prefix?: string; duration?: number;
 }) {
@@ -39,7 +38,6 @@ function AnimatedCounter({ target, suffix = '', prefix = '', duration = 2000 }: 
   return <span ref={ref}>{prefix}{count.toLocaleString()}{suffix}</span>;
 }
 
-/* ─── Typing effect hook ─── */
 function useTypingEffect(words: string[], speed = 80, pause = 2000) {
   const [display, setDisplay] = useState('');
   const [wordIdx, setWordIdx] = useState(0);
@@ -68,7 +66,6 @@ function useTypingEffect(words: string[], speed = 80, pause = 2000) {
   return display;
 }
 
-/* ─── Scroll reveal wrapper ─── */
 function Reveal({ children, delay = 0, className = '' }: {
   children: React.ReactNode; delay?: number; className?: string;
 }) {
@@ -87,7 +84,6 @@ function Reveal({ children, delay = 0, className = '' }: {
   );
 }
 
-/* ─── Feature card data ─── */
 const FEATURES = [
   {
     icon: Activity,
@@ -139,7 +135,6 @@ const FEATURES = [
   },
 ];
 
-/* ─── Capability bars ─── */
 const CAPABILITIES = [
   { label: 'Tactical Data Accuracy',     value: 97 },
   { label: 'Club Coverage (Europe)',      value: 100 },
@@ -149,7 +144,6 @@ const CAPABILITIES = [
   { label: 'Formation Analysis Engine',   value: 96 },
 ];
 
-/* ─── Partner clubs ticker ─── */
 const CLUBS = [
   'Manchester City', 'Real Madrid', 'Bayern Munich', 'Barcelona',
   'Arsenal', 'Liverpool', 'PSG', 'Inter Milan',
@@ -157,7 +151,6 @@ const CLUBS = [
   'Napoli', 'AC Milan', 'Tottenham', 'Bayer Leverkusen',
 ];
 
-/* ─── Testimonial/intel quotes ─── */
 const INTEL_QUOTES = [
   { text: 'Positional overloads are the new standard in elite pressing systems.', author: 'Tactical Analysis Unit' },
   { text: 'xG efficiency gaps widen when teams lack compact defensive shape in transition.', author: 'Data Intelligence Desk' },
@@ -165,7 +158,6 @@ const INTEL_QUOTES = [
   { text: 'High-press teams average 2.3 more possessions per game in the final third.', author: 'Match Data Engine' },
 ];
 
-/* ════════════════════════════════════════════════ */
 export default function HomePage() {
   const typedWord = useTypingEffect([
     'Tactical Intelligence',
@@ -185,42 +177,27 @@ export default function HomePage() {
   return (
     <AppShell>
       <div className="-mx-4 sm:-mx-6 lg:-mx-8 overflow-x-hidden">
-
-        {/* ══════════════════════════════════════════
-            HERO SECTION
-        ══════════════════════════════════════════ */}
         <section className="relative min-h-[92vh] flex flex-col items-center justify-center overflow-hidden px-6">
 
-          {/* Animated pitch grid background */}
           <div className="absolute inset-0 pointer-events-none select-none">
-            {/* Base dark layer */}
             <div className="absolute inset-0 bg-gradient-to-b from-[#020403] via-[#070808] to-[#070808]" />
 
-            {/* Rotating pitch grid */}
             <div className="absolute inset-0 flex items-center justify-center opacity-[0.04] animate-grid-rotate">
               <svg width="900" height="900" viewBox="0 0 900 900" fill="none" className="text-emerald-400">
-                {/* Outer rect */}
                 <rect x="60" y="60" width="780" height="780" stroke="currentColor" strokeWidth="2"/>
-                {/* Center line */}
                 <line x1="60" y1="450" x2="840" y2="450" stroke="currentColor" strokeWidth="1.5"/>
-                {/* Center circle */}
                 <circle cx="450" cy="450" r="100" stroke="currentColor" strokeWidth="1.5"/>
                 <circle cx="450" cy="450" r="6" fill="currentColor"/>
-                {/* Penalty boxes */}
                 <rect x="60" y="285" width="160" height="330" stroke="currentColor" strokeWidth="1.5"/>
                 <rect x="680" y="285" width="160" height="330" stroke="currentColor" strokeWidth="1.5"/>
-                {/* Goal boxes */}
                 <rect x="60" y="375" width="60" height="150" stroke="currentColor" strokeWidth="1.5"/>
                 <rect x="780" y="375" width="60" height="150" stroke="currentColor" strokeWidth="1.5"/>
-                {/* Penalty spots */}
                 <circle cx="170" cy="450" r="5" fill="currentColor"/>
                 <circle cx="730" cy="450" r="5" fill="currentColor"/>
-                {/* Corner arcs */}
                 <path d="M60 80 Q80 60 100 60" stroke="currentColor" strokeWidth="1.5" fill="none"/>
                 <path d="M800 60 Q820 60 840 80" stroke="currentColor" strokeWidth="1.5" fill="none"/>
                 <path d="M60 820 Q60 840 80 840" stroke="currentColor" strokeWidth="1.5" fill="none"/>
                 <path d="M820 840 Q840 840 840 820" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-                {/* Hex grid overlay */}
                 <line x1="60" y1="300" x2="840" y2="300" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 8"/>
                 <line x1="60" y1="600" x2="840" y2="600" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 8"/>
                 <line x1="300" y1="60" x2="300" y2="840" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 8"/>
@@ -228,19 +205,16 @@ export default function HomePage() {
               </svg>
             </div>
 
-            {/* Scan line sweep */}
             <div
               className="absolute left-0 right-0 h-[2px] animate-scan-line pointer-events-none"
               style={{ background: 'linear-gradient(90deg, transparent, rgba(16,185,129,0.6), transparent)' }}
             />
 
-            {/* Radial glow */}
             <div
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
               style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%)' }}
             />
 
-            {/* Floating particles */}
             {[
               { cls: 'animate-particle',   top: '20%', left: '15%', size: 4 },
               { cls: 'animate-particle-2', top: '35%', left: '80%', size: 3 },
@@ -256,10 +230,8 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Hero content */}
           <div className="relative z-10 text-center max-w-5xl mx-auto">
 
-            {/* Logo */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -269,7 +241,6 @@ export default function HomePage() {
               <img src="/logo.png" alt="PitchDeck" className="h-28 w-auto object-contain animate-float" />
             </motion.div>
 
-            {/* Sub-label */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -283,7 +254,6 @@ export default function HomePage() {
               <span className="w-8 h-[1px] bg-emerald-500/60" />
             </motion.div>
 
-            {/* Main heading */}
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -298,7 +268,6 @@ export default function HomePage() {
               </span>
             </motion.h1>
 
-            {/* Description */}
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -310,7 +279,6 @@ export default function HomePage() {
               live standings, and transfer intelligence all in one platform.
             </motion.p>
 
-            {/* CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -334,7 +302,6 @@ export default function HomePage() {
               </Link>
             </motion.div>
 
-            {/* Quick stat pills */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -355,7 +322,6 @@ export default function HomePage() {
             </motion.div>
           </div>
 
-          {/* Scroll hint */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -367,9 +333,6 @@ export default function HomePage() {
           </motion.div>
         </section>
 
-        {/* ══════════════════════════════════════════
-            LIVE STATS COUNTER BAND
-        ══════════════════════════════════════════ */}
         <section className="border-y border-white/8 bg-[#030504]/80 py-10 px-6">
           <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
@@ -391,9 +354,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ══════════════════════════════════════════
-            INTEL QUOTE ROTATOR
-        ══════════════════════════════════════════ */}
         <section className="py-8 px-6 border-b border-white/5 bg-black/20">
           <div className="max-w-3xl mx-auto text-center">
             <AnimatePresence mode="wait">
@@ -424,9 +384,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ══════════════════════════════════════════
-            FEATURES GRID
-        ══════════════════════════════════════════ */}
         <section className="py-20 px-6">
           <div className="max-w-6xl mx-auto">
             <Reveal>
@@ -452,17 +409,14 @@ export default function HomePage() {
                         className="h-full border border-white/8 bg-[#0a0b0a] p-6 relative overflow-hidden transition-all duration-300 hover:border-white/20 hover:-translate-y-1 hover:shadow-[0_8px_40px_rgba(0,0,0,0.6)]"
                         style={{ '--accent': f.color } as React.CSSProperties}
                       >
-                        {/* Top colour stripe */}
                         <div
                           className="absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                           style={{ backgroundColor: f.color }}
                         />
-                        {/* Background glow */}
                         <div
                           className="absolute -top-12 -right-12 w-32 h-32 rounded-full opacity-0 group-hover:opacity-10 transition-opacity duration-500 blur-2xl"
                           style={{ backgroundColor: f.color }}
                         />
-                        {/* Tag */}
                         <div className="flex justify-between items-start mb-5">
                           <div
                             className="p-2 border"
@@ -494,13 +448,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ══════════════════════════════════════════
-            CAPABILITY BARS SECTION
-        ══════════════════════════════════════════ */}
         <section className="py-20 px-6 border-t border-white/5 bg-[#040605]/60">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
-            {/* Left — copy */}
             <Reveal>
               <div className="space-y-6">
                 <div className="flex items-center gap-3">
@@ -540,7 +490,6 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            {/* Right — capability bars */}
             <div className="space-y-5">
               {CAPABILITIES.map((cap, i) => (
                 <Reveal key={cap.label} delay={i * 0.08}>
@@ -565,16 +514,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ══════════════════════════════════════════
-            CLUBS MARQUEE BAND
-        ══════════════════════════════════════════ */}
         <section className="py-10 border-y border-white/5 bg-black/30 overflow-hidden">
           <div className="text-center mb-4">
             <span className="text-[8px] font-mono uppercase tracking-[0.35em] text-white/25">
               Clubs in the intelligence network
             </span>
           </div>
-          {/* Forward ticker */}
           <div className="relative flex overflow-hidden">
             <div className="flex animate-marquee whitespace-nowrap">
               {[...CLUBS, ...CLUBS].map((club, i) => (
@@ -585,7 +530,6 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-          {/* Reverse ticker */}
           <div className="relative flex overflow-hidden mt-3">
             <div className="flex animate-marquee-reverse whitespace-nowrap">
               {[...CLUBS, ...CLUBS].reverse().map((club, i) => (
@@ -598,28 +542,21 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ══════════════════════════════════════════
-            ABOUT / MISSION SECTION
-        ══════════════════════════════════════════ */}
         <section className="py-24 px-6">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-            {/* Decorative side element */}
             <div className="lg:col-span-4 flex justify-center">
               <Reveal>
                 <div className="relative w-56 h-56">
-                  {/* Outer rings */}
                   <div className="absolute inset-0 border border-emerald-500/15 rounded-full animate-spin-slow" />
                   <div className="absolute inset-4 border border-white/8 rounded-full" style={{ animationDirection: 'reverse' }} />
                   <div className="absolute inset-8 border border-emerald-500/20 rounded-full" />
-                  {/* Center */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="relative">
                       <div className="absolute inset-0 blur-2xl bg-emerald-500/20 rounded-full" />
                       <img src="/logo.png" alt="PITCHDECK" className="w-24 h-24 object-contain relative z-10 animate-float" />
                     </div>
                   </div>
-                  {/* Orbit dots */}
                   {[0, 60, 120, 180, 240, 300].map((angle) => (
                     <div
                       key={angle}
@@ -636,7 +573,6 @@ export default function HomePage() {
               </Reveal>
             </div>
 
-            {/* Text */}
             <div className="lg:col-span-8 space-y-6">
               <Reveal>
                 <div className="flex items-center gap-3">
@@ -679,11 +615,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ══════════════════════════════════════════
-            CTA SECTION
-        ══════════════════════════════════════════ */}
         <section className="py-24 px-6 border-t border-white/8 relative overflow-hidden">
-          {/* Background glow */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(16,185,129,0.06) 0%, transparent 70%)' }}
@@ -727,7 +659,6 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            {/* Mini stats row */}
             <Reveal delay={0.5}>
               <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 mt-14 pt-10 border-t border-white/6">
                 {[
@@ -747,9 +678,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ══════════════════════════════════════════
-            FOOTER
-        ══════════════════════════════════════════ */}
         <footer className="border-t border-white/6 bg-[#030404] py-10 px-6">
           <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-3">

@@ -11,11 +11,6 @@ export interface PlayerNode {
   name: string;
   role: string;
   category: PlayerCategory;
-  /**
-   * Position coordinates as percentage:
-   * x: 0 (Left Wing) to 100 (Right Wing)
-   * y: 0 (Defensive Goal Line) to 100 (Opponent's Goal Line)
-   */
   x: number;
   y: number;
   description: string;
@@ -24,10 +19,10 @@ export interface PlayerNode {
 }
 
 export interface TeamStats {
-  compactness: number; // 0 - 100
-  width: number; // 0 - 100
-  pressingHeight: number; // 0 - 100
-  verticality: number; // 0 - 100
+  compactness: number;
+  width: number;
+  pressingHeight: number;
+  verticality: number;
 }
 
 export interface KeyConcept {
@@ -52,15 +47,14 @@ export interface TacticalZone {
   id: string;
   name: string;
   description: string;
-  /** SVG Path or coordinate bounds to highlight */
-  points: string; // SVG path command (e.g., M 0,0 L 100,100) or pre-calculated coordinates
+  points: string;
   color: string;
 }
 
 export interface PlayerTransfer {
   id: string;
   name: string;
-  fee: number; // in Millions €
+  fee: number;
   position: 'Goalkeeper' | 'Defender' | 'Midfielder' | 'Forward';
   previousClub: string;
   newClub: string;
@@ -79,7 +73,7 @@ export interface MatchEvent {
   title: string;
   description: string;
   side: 'left' | 'right';
-  tacticalStateId: string; // maps to scenario/overlays (standard, buildup, pressing, lowblock)
-  playerHighlightedId?: string; // option to highlight a player on pitch!
+  tacticalStateId: string;
+  playerHighlightedId?: string;
 }
 

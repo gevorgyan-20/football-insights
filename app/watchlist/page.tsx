@@ -20,7 +20,6 @@ export default function WatchlistPage() {
     updatePlayerRating 
   } = useWatchlist();
 
-  // Helper colors for positions
   const getPositionBadgeClass = (category: string) => {
     switch (category) {
       case 'GK': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
@@ -31,7 +30,6 @@ export default function WatchlistPage() {
     }
   };
 
-  // Calculate total market valuation of shortlist
   const totalValuation = useMemo(() => {
     return watchlist.reduce((sum, p) => sum + (p.marketValue || 0), 0);
   }, [watchlist]);
@@ -44,7 +42,6 @@ export default function WatchlistPage() {
   return (
     <AppShell>
       <div className="space-y-8">
-        {/* Page Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
           <div>
             <div className="flex items-center gap-2 mb-3">
@@ -61,7 +58,6 @@ export default function WatchlistPage() {
           </div>
         </div>
 
-        {/* Watchlist Grid */}
         {!isLoaded ? (
           <div className="p-20 text-center font-mono text-xs text-white/40 animate-pulse uppercase tracking-widest">
             Loading Watchlist Ledger...
@@ -73,10 +69,8 @@ export default function WatchlistPage() {
                 key={player.id}
                 className="bg-[#0e100e] border border-white/10 p-6 flex flex-col justify-between relative group font-mono text-xs space-y-4"
               >
-                {/* Accent line */}
                 <div className="absolute top-0 left-0 w-1 h-full bg-emerald-500/50" />
 
-                {/* Top Section: Name and Category */}
                 <div className="flex justify-between items-start pl-2">
                   <div className="space-y-1">
                     <span className={`px-2 py-0.5 rounded-sm text-[8px] uppercase tracking-widest border ${getPositionBadgeClass(player.category)}`}>
@@ -99,7 +93,6 @@ export default function WatchlistPage() {
                   </button>
                 </div>
 
-                {/* Star Rating and Shortlist Date */}
                 <div className="flex justify-between items-center bg-black/40 border border-white/5 p-3 font-mono text-[9px] pl-5">
                   <div className="flex items-center space-x-1.5">
                     <span className="text-white/45 uppercase tracking-wider">Scout Rating:</span>
@@ -125,7 +118,6 @@ export default function WatchlistPage() {
                   </div>
                 </div>
 
-                {/* Scouting Notes Textarea */}
                 <div className="space-y-1.5 pl-2">
                   <label className="text-[8.5px] text-white/35 uppercase tracking-widest flex items-center gap-1">
                     <FileText className="w-3 h-3 text-emerald-500/70" />
@@ -139,7 +131,6 @@ export default function WatchlistPage() {
                   />
                 </div>
 
-                {/* Bottom section: Value */}
                 <div className="pt-3 border-t border-white/5 flex items-center justify-between pl-2">
                   <div className="flex items-center space-x-1">
                     <DollarSign className="w-4.5 h-4.5 text-emerald-500" />

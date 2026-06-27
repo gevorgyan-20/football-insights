@@ -22,24 +22,20 @@ import StatsBanner from './components/StatsBanner';
 import LiveMatchPulse from './components/LiveMatchPulse';
 
 export default function Page() {
-  // 1. Core State
   const [activeView, setActiveView] = useState<'pitch' | 'transfers' | 'timeline'>('pitch');
   const [activeFormationId, setActiveFormationId] = useState<string>(FORMATIONS[0].id);
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
   const [sandboxMode, setSandboxMode] = useState<boolean>(false);
   
-  // Track player coordinates locally. This allows real-time sandbox dragging and resets.
   const [currentPlayers, setCurrentPlayers] = useState<PlayerNode[]>(
     FORMATIONS[0].players
   );
 
-  // Active overlays and match scenario states
   const [activeOverlay, setActiveOverlay] = useState<'none' | 'halfspaces' | 'channels' | 'pressing'>('none');
   const [activeScenario, setActiveScenario] = useState<'standard' | 'buildup' | 'pressing' | 'lowblock'>('standard');
 
   const activeFormation = FORMATIONS.find((f) => f.id === activeFormationId) || FORMATIONS[0];
 
-  // 2. Synchronize players when changing formation
   useEffect(() => {
     const formation = FORMATIONS.find((f) => f.id === activeFormationId) || FORMATIONS[0];
     setCurrentPlayers(JSON.parse(JSON.stringify(formation.players)));
@@ -47,7 +43,6 @@ export default function Page() {
     setActiveScenario('standard');
   }, [activeFormationId]);
 
-  // 3. Reset Sandbox / Coordinates to default
   const handleResetFormation = () => {
     const formation = FORMATIONS.find((f) => f.id === activeFormationId) || FORMATIONS[0];
     setCurrentPlayers(JSON.parse(JSON.stringify(formation.players)));
@@ -55,19 +50,16 @@ export default function Page() {
     setSelectedPlayerId(null);
   };
 
-  // 4. Handle manual player dragging in sandbox mode
   const handlePlayerMove = (id: string, newX: number, newY: number) => {
     setCurrentPlayers((prev) =>
       prev.map((p) => (p.id === id ? { ...p, x: newX, y: newY } : p))
     );
   };
 
-  // 4.1. Handle match timeline event focus sync
   const handleEventFocus = (tacticalStateId: string) => {
     if (['standard', 'buildup', 'pressing', 'lowblock'].includes(tacticalStateId)) {
       setActiveScenario(tacticalStateId as any);
       
-      // Sync beautiful overlays dynamically
       if (tacticalStateId === 'buildup') {
         setActiveOverlay('channels');
       } else if (tacticalStateId === 'pressing') {
@@ -80,11 +72,9 @@ export default function Page() {
     }
   };
 
-  // 5. Calculate real-time dynamic stats based on actual player node coordinates (Sandbox Mode)
   const calculateDynamicStats = (players: PlayerNode[]) => {
     if (players.length === 0) return activeFormation.teamStats;
 
-    // Filter out goalkeeper for tactical line calculations
     const outfieldPlayers = players.filter(p => p.category !== 'GK');
     if (outfieldPlayers.length === 0) return activeFormation.teamStats;
 
@@ -96,23 +86,18 @@ export default function Page() {
     const minY = Math.min(...ys);
     const maxY = Math.max(...ys);
 
-    // Compactness: inversely proportional to standard deviation or range of Y (vertical line depth)
-    // Squeezed central block translates to higher compactness
     const yRange = maxY - minY;
     let dynamicCompactness = Math.round(105 - yRange * 1.1);
     dynamicCompactness = Math.max(15, Math.min(99, dynamicCompactness));
 
-    // Width: proportional to range of X coordinates (outer flank distance)
     const xRange = maxX - minX;
     let dynamicWidth = Math.round(xRange * 1.15);
     dynamicWidth = Math.max(20, Math.min(99, dynamicWidth));
 
-    // Pressing Height: proportional to average Y position of midfield and forward players
     const averageY = outfieldPlayers.reduce((acc, curr) => acc + curr.y, 0) / outfieldPlayers.length;
     let dynamicPressingHeight = Math.round(averageY);
     dynamicPressingHeight = Math.max(10, Math.min(99, dynamicPressingHeight));
 
-    // Verticality: changes slightly based on forward striker height
     const forwards = outfieldPlayers.filter(p => p.category === 'FW');
     const avgForwardY = forwards.length > 0 
       ? forwards.reduce((acc, curr) => acc + curr.y, 0) / forwards.length 
@@ -128,7 +113,6 @@ export default function Page() {
     };
   };
 
-  // 6. Dynamic Scenario positions calculator
   const getModifiedPlayers = (players: PlayerNode[], scenario: string): PlayerNode[] => {
     if (scenario === 'standard') return players;
 
@@ -136,24 +120,20 @@ export default function Page() {
       let { x, y } = p;
 
       if (scenario === 'buildup') {
-        // Phase 1 Build-up
         if (p.category === 'GK') {
-          y = 15; // Goalkeeper moves up to receive
+          y = 15;
         } else if (p.category === 'DF') {
           if (p.role.includes('Center') || p.role.includes('Stopper') || p.role.includes('Cover') || p.role.includes('Sweeper')) {
-            // Split centerbacks wide
             if (x < 50) x = Math.max(22, x - 15);
             else if (x > 50) x = Math.min(78, x + 15);
             y = Math.max(14, y - 4);
           } else {
-            // Fullbacks push high and wide
             if (x < 50) x = 12;
             else x = 88;
             y = Math.min(62, y + 20);
           }
         } else if (p.category === 'MF') {
           if (p.role.includes('Deep') || p.role.includes('Anchor') || p.role.includes('Regista') || p.role.includes('Pivot')) {
-            // Deep pivots drop level with defensive splits
             y = 30;
             x = 50;
           } else {
@@ -163,7 +143,6 @@ export default function Page() {
           y = Math.min(96, y + 8);
         }
       } else if (scenario === 'pressing') {
-        // High pressing / block pushes up aggressively
         if (p.category === 'GK') {
           y = 18;
         } else if (p.category === 'DF') {
@@ -176,7 +155,6 @@ export default function Page() {
           y = Math.min(97, y + 10);
         }
       } else if (scenario === 'lowblock') {
-        // Defensive low block (everyone drops deep and compresses narrow)
         if (p.category === 'GK') {
           y = 7;
         } else if (p.category === 'DF') {
@@ -208,7 +186,6 @@ export default function Page() {
 
   const selectedPlayer = activePlayers.find(p => p.id === selectedPlayerId) || null;
 
-  // 7. Save / Load custom formation to localStorage
   const [hasSavedFormation, setHasSavedFormation] = useState(false);
 
   const checkSavedFormation = () => {
@@ -243,7 +220,7 @@ export default function Page() {
       const saved = localStorage.getItem(`saved_formation_${activeFormationId}`);
       if (saved) {
         setCurrentPlayers(JSON.parse(saved));
-        setSandboxMode(true); // Force sandbox mode on to show custom layout
+        setSandboxMode(true);
         
         const event = new CustomEvent('show-scouting-toast', {
           detail: {
@@ -259,12 +236,9 @@ export default function Page() {
 
   return (
     <AppShell>
-      {/* Global Stats Banner */}
       <StatsBanner />
 
-      {/* Tab Switcher & Quick Stats Bar in home view */}
       <div className="flex flex-col sm:flex-row justify-between items-center border-b border-white/10 pb-6 gap-4 mb-8 mt-8">
-        {/* Elegant Tab Switcher */}
         <div className="flex bg-white/5 p-1 border border-white/10 rounded-sm font-mono text-[9.5px]">
           <button
             onClick={() => setActiveView('pitch')}
@@ -301,7 +275,6 @@ export default function Page() {
           </button>
         </div>
 
-        {/* Quick Stats Banner based on current active view */}
         {activeView === 'pitch' ? (
           <div className="flex items-center space-x-6 text-[10px] font-mono text-white/60 bg-white/[0.03] px-4 py-2.5 rounded-none border border-white/10" id="quick-indicators-banner">
             <div className="flex items-center space-x-2">
@@ -342,7 +315,6 @@ export default function Page() {
         )}
       </div>
 
-      {/* Main Dashboard Body */}
       <AnimatePresence mode="wait">
         {activeView === 'pitch' ? (
           <motion.div
@@ -354,9 +326,7 @@ export default function Page() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
             id="dashboard-grid"
           >
-            {/* Column A: Interactive Pitch & System Controls (lg:col-span-7) */}
             <section className="lg:col-span-7 space-y-6 flex flex-col" id="pitch-controls-column">
-              {/* Interactive Football Pitch Container */}
               <div className="w-full relative" id="pitch-container-wrapper">
                 <FootballPitch
                   players={activePlayers}
@@ -368,7 +338,6 @@ export default function Page() {
                 />
               </div>
 
-              {/* Tactical System Controls Panel */}
               <TacticalControls
                 formations={FORMATIONS}
                 activeFormationId={activeFormationId}
@@ -377,7 +346,6 @@ export default function Page() {
                 onToggleSandbox={() => {
                   setSandboxMode(!sandboxMode);
                   if (sandboxMode) {
-                    // transitioning out of sandbox: reset positions
                     handleResetFormation();
                   }
                 }}
@@ -392,17 +360,15 @@ export default function Page() {
               />
             </section>
 
-            {/* Column B: Editorial Journal Column & Interactive Scout Cards (lg:col-span-5) */}
             <section className="lg:col-span-5 border-l border-white/10 lg:pl-10 space-y-8" id="editorial-column">
               <EditorialPanel
                 formation={{
                   ...activeFormation,
-                  teamStats: activeTeamStats // pass dynamically computed stats!
+                  teamStats: activeTeamStats
                 }}
                 selectedPlayer={selectedPlayer}
                 onClearPlayer={() => setSelectedPlayerId(null)}
               />
-              {/* Live Match Pulse Widget */}
               <LiveMatchPulse />
             </section>
           </motion.div>
@@ -416,20 +382,18 @@ export default function Page() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
             id="timeline-view-container"
           >
-            {/* Column A: Interactive Pitch (Sticky) */}
             <section className="lg:col-span-5 lg:sticky lg:top-28 space-y-6 flex flex-col" id="timeline-sticky-pitch">
               <div className="w-full relative" id="pitch-container-wrapper-timeline">
                 <FootballPitch
                   players={activePlayers}
                   selectedPlayerId={selectedPlayerId}
                   onSelectPlayer={(p) => setSelectedPlayerId(p.id)}
-                  sandboxMode={false} // lock dragging during match story
+                  sandboxMode={false}
                   onPlayerMove={handlePlayerMove}
                   activeOverlay={activeOverlay}
                 />
               </div>
 
-              {/* Tactical HUD inside Match Story view */}
               <div className="border border-white/10 bg-white/[0.02] p-5 font-mono text-xs rounded-none" id="timeline-tactical-hud">
                 <div className="flex items-center space-x-2 text-[10px] uppercase text-emerald-400 tracking-wider mb-2.5">
                   <Compass className="w-3.5 h-3.5" />
@@ -451,7 +415,6 @@ export default function Page() {
               </div>
             </section>
 
-            {/* Column B: Scrollable Timeline list */}
             <section className="lg:col-span-7 border-l border-white/10 lg:pl-10" id="timeline-scroll-column">
               <MatchTimeline 
                 events={CHAMPIONS_LEAGUE_EVENTS}

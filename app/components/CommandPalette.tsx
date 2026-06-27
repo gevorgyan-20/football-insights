@@ -33,20 +33,18 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Toggle palette on Cmd+K or Ctrl+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
         if (isOpen) onClose();
-        else onClose(); // If we had a toggle, but AppShell handles the opening, onClose works if it's open.
+        else onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Focus input when open
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 50);
@@ -55,7 +53,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     }
   }, [isOpen]);
 
-  // Extract unique players from formations
   const allPlayers = React.useMemo(() => {
     const playersMap = new Map<string, { name: string; role: string; formation: string }>();
     FORMATIONS.forEach(form => {
@@ -72,11 +69,9 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     return Array.from(playersMap.values());
   }, []);
 
-  // Build searchable items list
   const searchItems = React.useMemo((): CommandItem[] => {
     const items: CommandItem[] = [];
 
-    // 1. Pages
     const pages = [
       { title: 'Tactical Pitch', subtitle: 'Interactive chalkboard and sandbox canvas', path: '/' },
       { title: 'Scouting Database', subtitle: 'Scouted player profiles and detailed stats', path: '/players' },
@@ -96,7 +91,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       });
     });
 
-    // 2. Formations
     FORMATIONS.forEach(f => {
       items.push({
         id: `formation-${f.id}`,
@@ -108,7 +102,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       });
     });
 
-    // 3. Players
     allPlayers.forEach(p => {
       items.push({
         id: `player-${p.name}`,
@@ -120,7 +113,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       });
     });
 
-    // 4. Transfers
     INITIAL_TRANSFERS.forEach(t => {
       items.push({
         id: `transfer-${t.id}`,
@@ -135,19 +127,17 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     return items;
   }, [allPlayers, router, onClose]);
 
-  // Filter items based on query
   const filteredItems = React.useMemo(() => {
-    if (!query) return searchItems.filter(item => item.category === 'Pages'); // default to pages
+    if (!query) return searchItems.filter(item => item.category === 'Pages');
     const lowerQuery = query.toLowerCase();
     return searchItems.filter(
       item =>
         item.title.toLowerCase().includes(lowerQuery) ||
         item.subtitle.toLowerCase().includes(lowerQuery) ||
         item.category.toLowerCase().includes(lowerQuery)
-    ).slice(0, 8); // Limit to 8 matches for speed and layout
+    ).slice(0, 8);
   }, [searchItems, query]);
 
-  // Handle keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') {
       onClose();
@@ -165,7 +155,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     }
   };
 
-  // Click outside to close
   const handleClickOutside = (e: React.MouseEvent) => {
     if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
       onClose();
@@ -188,7 +177,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
             onKeyDown={handleKeyDown}
             className="bg-[#0D0E0D] border border-white/10 w-full max-w-xl shadow-2xl rounded-none flex flex-col overflow-hidden"
           >
-            {/* Search Input Box */}
             <div className="relative border-b border-white/10 flex items-center px-4 py-3.5">
               <Search className="w-5 h-5 text-white/40 mr-3" />
               <input
@@ -205,7 +193,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
               <span className="text-[9px] font-mono text-white/30 uppercase border border-white/10 px-1.5 py-0.5 select-none">ESC TO CLOSE</span>
             </div>
 
-            {/* Search Results */}
             <div className="max-h-96 overflow-y-auto p-2 space-y-1 font-mono text-xs">
               {filteredItems.length > 0 ? (
                 filteredItems.map((item, index) => {
@@ -258,7 +245,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
               )}
             </div>
 
-            {/* Bottom Status Bar */}
             <div className="bg-black/40 border-t border-white/5 px-4 py-2.5 flex justify-between items-center text-[8.5px] text-white/30 tracking-wider">
               <div className="flex items-center space-x-4">
                 <span>↑↓ TO NAVIGATE</span>

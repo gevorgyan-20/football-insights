@@ -19,7 +19,6 @@ interface ClubCardProps {
 }
 
 export default function ClubCard({ club, onClick, onAnalyze, isActive }: ClubCardProps) {
-  // Dynamically calculate summer transfer expenditure from transfers ledger
   const totalSpending = useMemo(() => {
     return INITIAL_TRANSFERS
       .filter(t => t.newClub.toLowerCase() === club.name.toLowerCase())
@@ -34,13 +33,11 @@ export default function ClubCard({ club, onClick, onAnalyze, isActive }: ClubCar
         isActive ? 'border-emerald-500 shadow-[0_8px_25px_rgba(16,185,129,0.08)]' : 'border-white/10'
       } p-5 rounded-none flex flex-col justify-between transition-all duration-300 h-56 cursor-pointer group`}
     >
-      {/* Club Color accent stripe */}
       <div 
         className="absolute top-0 left-0 w-full h-1" 
         style={{ backgroundColor: club.colors.primary }}
       />
       
-      {/* Top Section */}
       <div className="space-y-1.5">
         <div className="flex justify-between items-start">
           <span className="text-[8px] font-mono text-white/40 uppercase tracking-widest">{club.league}</span>
@@ -60,7 +57,6 @@ export default function ClubCard({ club, onClick, onAnalyze, isActive }: ClubCar
         </p>
       </div>
 
-      {/* Attributes Area */}
       <div className="py-2.5 border-t border-b border-white/5 grid grid-cols-2 gap-2 text-[9px] font-mono text-white/60">
         <div className="flex items-center space-x-1.5 truncate">
           <Users className="w-3 h-3 text-emerald-400 flex-shrink-0" />
@@ -72,7 +68,6 @@ export default function ClubCard({ club, onClick, onAnalyze, isActive }: ClubCar
         </div>
       </div>
 
-      {/* Bottom Section: Summer outlay and analysis button */}
       <div className="pt-2 flex items-center justify-between">
         <div className="flex flex-col">
           <span className="text-[8px] font-mono text-white/35 uppercase tracking-widest">Est. Summer Outlay</span>

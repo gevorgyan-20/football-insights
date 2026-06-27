@@ -87,7 +87,6 @@ export default function LiveMatchPulse() {
   const [matchMinute, setMatchMinute] = useState(83);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Intersection Observer — animate when in view
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) setVisible(true); },
@@ -97,7 +96,6 @@ export default function LiveMatchPulse() {
     return () => observer.disconnect();
   }, []);
 
-  // Tick match minute up
   useEffect(() => {
     if (!visible) return;
     const interval = setInterval(() => {
@@ -134,11 +132,9 @@ export default function LiveMatchPulse() {
       ref={ref}
       className="border border-white/[0.08] bg-[#0a0b0a] relative overflow-hidden group"
     >
-      {/* Corner accent */}
       <div className="absolute top-0 left-0 w-16 h-16 bg-emerald-500/5 blur-2xl pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-24 h-24 bg-emerald-500/3 blur-3xl pointer-events-none" />
 
-      {/* Header */}
       <div className="flex items-center justify-between px-5 py-3 border-b border-white/[0.06] bg-white/[0.01]">
         <div className="flex items-center gap-2">
           <div className="relative flex items-center justify-center w-5 h-5">
@@ -158,7 +154,6 @@ export default function LiveMatchPulse() {
       </div>
 
       <div className="p-5 space-y-5">
-        {/* Scoreboard */}
         <div className="flex items-center justify-between">
           <div className="flex-1 text-left">
             <div className="font-serif italic text-white text-lg uppercase leading-none">Real Madrid</div>
@@ -182,7 +177,6 @@ export default function LiveMatchPulse() {
           </div>
         </div>
 
-        {/* Match Stats */}
         <div className="space-y-2.5 border-t border-white/[0.05] pt-4">
           <h4 className="text-[8.5px] font-mono uppercase tracking-[0.2em] text-white/35 flex items-center gap-1.5">
             <Activity className="w-3 h-3 text-emerald-400" />
@@ -193,7 +187,6 @@ export default function LiveMatchPulse() {
           ))}
         </div>
 
-        {/* Key Events Feed */}
         <div className="border-t border-white/[0.05] pt-4 space-y-2">
           <h4 className="text-[8.5px] font-mono uppercase tracking-[0.2em] text-white/35 flex items-center gap-1.5">
             <Zap className="w-3 h-3 text-emerald-400" />

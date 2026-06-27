@@ -64,7 +64,6 @@ export default function EditorialPanel({
 
   return (
     <div className="w-full flex flex-col space-y-8" id="editorial-panel">
-      {/* 1. Header: Journal Style Title with separator line */}
       <div className="border-b border-white/10 pb-6" id="editorial-header">
         <div className="flex items-center gap-2 mb-4">
           <span className="w-10 h-[1px] bg-white/40"></span>
@@ -79,14 +78,12 @@ export default function EditorialPanel({
         </div>
       </div>
 
-      {/* 2. Primary Analysis Content with elegant dropcap */}
       <div className="text-slate-300 space-y-4 text-sm leading-relaxed" id="editorial-body">
         <p className="font-serif text-lg text-slate-200/90 italic leading-relaxed first-letter:text-5xl first-letter:font-serif first-letter:font-bold first-letter:text-white first-letter:mr-3 first-letter:float-left first-letter:mt-1">
           {formation.description}
         </p>
       </div>
 
-      {/* 3. Interactive Scout Profile / Player Details (Highlighted on selection) */}
       <div className="relative overflow-hidden transition-all duration-300" id="scout-report-section">
         {selectedPlayer ? (
           <div className="bg-[#0e100e] border border-white/15 p-6 rounded-sm shadow-sm relative">
@@ -170,7 +167,6 @@ export default function EditorialPanel({
         )}
       </div>
 
-      {/* 4. Team System Balance Stats */}
       <div className="bg-[#0e100e] border border-white/10 rounded-sm p-6" id="stats-analysis-panel">
         <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-white/80 mb-5 flex items-center space-x-2">
           <BarChart3 className="w-4 h-4 text-emerald-400" />
@@ -197,7 +193,6 @@ export default function EditorialPanel({
         </div>
       </div>
 
-      {/* 5. System Pros & Cons */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4" id="pros-cons-grid">
         <div className="bg-[#0e100e] border border-white/10 p-5 rounded-sm">
           <h4 className="text-[10px] font-mono uppercase tracking-[0.15em] text-emerald-400 mb-3 flex items-center space-x-1.5 border-b border-white/5 pb-2">
@@ -230,7 +225,6 @@ export default function EditorialPanel({
         </div>
       </div>
 
-      {/* 6. Key Conceptual Pillars (01, 02 styling matching feature study) */}
       <div className="space-y-4 pt-2" id="concepts-pillars">
         <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-white/80 border-b border-white/10 pb-3">
           Conceptual Pillars

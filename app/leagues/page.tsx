@@ -13,7 +13,6 @@ import { LEAGUES_DATA, LeagueData } from '../data/leagues';
 export default function LeagueTables() {
   const [activeLeagueId, setActiveLeagueId] = useState<string>(LEAGUES_DATA[0].id);
 
-  // Active league data
   const activeLeague = useMemo(() => {
     return LEAGUES_DATA.find(l => l.id === activeLeagueId) || LEAGUES_DATA[0];
   }, [activeLeagueId]);
@@ -21,7 +20,6 @@ export default function LeagueTables() {
   return (
     <AppShell>
       <div className="space-y-8">
-        {/* Page Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-6 gap-4">
           <div>
             <div className="flex items-center gap-2 mb-3">
@@ -37,7 +35,6 @@ export default function LeagueTables() {
           </div>
         </div>
 
-        {/* League Selector Tabs */}
         <div className="flex flex-wrap gap-2 border-b border-white/5 pb-4">
           {LEAGUES_DATA.map((league) => (
             <button
@@ -54,10 +51,8 @@ export default function LeagueTables() {
           ))}
         </div>
 
-        {/* Main Content Split Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
-          {/* Left Column: Standings Table (lg:col-span-8) */}
           <div className="lg:col-span-8 overflow-x-auto border border-white/10 bg-[#0e100e] p-5">
             <div className="flex items-center space-x-2 text-[10px] uppercase text-emerald-400 tracking-wider mb-4 font-mono">
               <Table className="w-3.5 h-3.5" />
@@ -121,10 +116,8 @@ export default function LeagueTables() {
             </table>
           </div>
 
-          {/* Right Column: Analytics & Scorers (lg:col-span-4) */}
           <div className="lg:col-span-4 space-y-6">
             
-            {/* Tactical League Stats Panel */}
             <div className="bg-[#0e100e] border border-white/10 p-5 space-y-4">
               <div className="flex items-center space-x-2 text-[10px] uppercase text-emerald-400 tracking-wider mb-2 font-mono">
                 <Activity className="w-3.5 h-3.5" />
@@ -132,7 +125,6 @@ export default function LeagueTables() {
               </div>
 
               <div className="space-y-3.5 font-mono text-[9px]">
-                {/* Goals per game */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-[10px]">
                     <span className="text-white/55 uppercase tracking-wider">Goals Per Match</span>
@@ -146,7 +138,6 @@ export default function LeagueTables() {
                   </div>
                 </div>
 
-                {/* Avg possession */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-[10px]">
                     <span className="text-white/55 uppercase tracking-wider">Average Possession</span>
@@ -160,7 +151,6 @@ export default function LeagueTables() {
                   </div>
                 </div>
 
-                {/* Avg Pressing Height */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-[10px]">
                     <span className="text-white/55 uppercase tracking-wider">Pressing Line Height</span>
@@ -174,7 +164,6 @@ export default function LeagueTables() {
                   </div>
                 </div>
 
-                {/* Avg Verticality */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-[10px]">
                     <span className="text-white/55 uppercase tracking-wider">Tactical Verticality</span>
@@ -190,7 +179,6 @@ export default function LeagueTables() {
               </div>
             </div>
 
-            {/* Top Scorers Card */}
             <div className="bg-[#0e100e] border border-white/10 p-5 space-y-4">
               <div className="flex items-center space-x-2 text-[10px] uppercase text-emerald-400 tracking-wider mb-2 font-mono">
                 <Trophy className="w-3.5 h-3.5" />

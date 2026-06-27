@@ -22,12 +22,10 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
   const [rivalId, setRivalId] = useState<string>('');
   const [mounted, setMounted] = useState(false);
 
-  // SSR hydration check
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Lock body scroll when drawer is open — save/restore scroll position
   useEffect(() => {
     if (isOpen && mounted) {
       const scrollY = window.scrollY;
@@ -124,21 +122,16 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
       summary: ''
     });
 
-    // Simulate match based on stats
     setTimeout(() => {
-      // Home (active club) power index
       const homeAttack = club.tacticalStyle.possession * 0.4 + club.tacticalStyle.counterAttack * 0.6;
       const homeDefense = club.tacticalStyle.defensiveSolidity * 0.7 + club.tacticalStyle.pressing * 0.3;
 
-      // Away (rival) power index
       const awayAttack = rival.tacticalStyle.possession * 0.4 + rival.tacticalStyle.counterAttack * 0.6;
       const awayDefense = rival.tacticalStyle.defensiveSolidity * 0.7 + rival.tacticalStyle.pressing * 0.3;
 
-      // Calculate xG
       const homeXG = parseFloat((Math.max(0.5, (homeAttack / awayDefense) * 1.8 + (Math.random() - 0.5) * 0.8)).toFixed(2));
       const awayXG = parseFloat((Math.max(0.5, (awayAttack / homeDefense) * 1.5 + (Math.random() - 0.5) * 0.8)).toFixed(2));
 
-      // Poisson-like goals mapping
       const homeGoals = Math.max(0, Math.floor(homeXG + (Math.random() - 0.3) * 1.5));
       const awayGoals = Math.max(0, Math.floor(awayXG + (Math.random() - 0.3) * 1.5));
 
@@ -166,7 +159,6 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop Blur */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.6 }}
@@ -175,7 +167,6 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
             className="fixed inset-0 bg-black/80 backdrop-blur-sm z-45"
           />
 
-          {/* Slide-in Drawer Container — fixed height, internal scroll only */}
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -183,7 +174,6 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
             transition={{ type: 'spring', stiffness: 220, damping: 28 }}
             className="fixed top-0 bottom-0 right-0 w-full max-w-xl h-[100dvh] max-h-[100dvh] bg-[#070808]/98 border-l border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.8)] z-50 flex flex-col font-mono text-xs"
           >
-            {/* Header */}
             <div className="p-6 border-b border-white/10 relative">
               <div 
                 className="absolute top-0 left-0 w-full h-[3px]"
@@ -210,9 +200,7 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
               </div>
             </div>
 
-            {/* Content Body — scrollable, fills remaining height */}
             <div className="flex-1 min-h-0 overflow-y-auto p-6 space-y-6">
-              {/* Quick Stats Grid */}
               <div className="grid grid-cols-3 gap-3">
                 <div className="bg-white/[0.02] border border-white/5 p-3">
                   <span className="text-[8px] text-white/35 uppercase block mb-1">Index Players</span>
@@ -228,7 +216,6 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
                 </div>
               </div>
 
-              {/* Tactical styles radar/sliders */}
               <div className="space-y-4 bg-white/[0.02] border border-white/5 p-4 relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-[2px] h-full" style={{ backgroundColor: club.colors.primary }} />
                 <h4 className="text-[9px] text-emerald-400 uppercase tracking-widest flex items-center gap-1.5 font-bold">
@@ -254,9 +241,7 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
                 </div>
               </div>
 
-              {/* Strengths and Weaknesses */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Strengths */}
                 <div className="border border-emerald-500/15 bg-emerald-950/5 p-4 space-y-2.5">
                   <h4 className="text-[9px] text-emerald-400 uppercase tracking-widest flex items-center gap-1 font-bold">
                     <Award className="w-3.5 h-3.5" />
@@ -272,7 +257,6 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
                   </ul>
                 </div>
 
-                {/* Weaknesses */}
                 <div className="border border-red-500/15 bg-red-950/5 p-4 space-y-2.5">
                   <h4 className="text-[9px] text-red-400 uppercase tracking-widest flex items-center gap-1 font-bold">
                     <AlertTriangle className="w-3.5 h-3.5" />
@@ -289,7 +273,6 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
                 </div>
               </div>
 
-              {/* Club Squad Players List */}
               <div className="space-y-3">
                 <h4 className="text-[9px] text-white/40 uppercase tracking-widest border-b border-white/5 pb-1">
                   Scouted Squad Outlines ({squad.length})
@@ -326,7 +309,6 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
                 )}
               </div>
 
-              {/* Match-up Simulator Section */}
               <div className="border border-white/10 bg-[#0e100e] p-4 space-y-4">
                 <h4 className="text-[9px] text-emerald-400 uppercase tracking-widest flex items-center gap-1.5 font-bold">
                   <Activity className="w-3.5 h-3.5" />
@@ -367,7 +349,6 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
                   </button>
                 </div>
 
-                {/* Simulation Output */}
                 {simResult && (
                   <div className="bg-black/60 border border-white/5 p-3.5 rounded-none space-y-2.5 font-mono text-[10px] animate-fade-in-up">
                     {simResult.running ? (
@@ -398,7 +379,6 @@ export default function ClubSquadAnalyzerDrawer({ isOpen, club, onClose }: ClubS
               </div>
             </div>
 
-            {/* Bottom Footer actions */}
             <div className="p-6 border-t border-white/10 bg-black/45 flex justify-end">
               <button
                 onClick={onClose}

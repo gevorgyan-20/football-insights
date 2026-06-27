@@ -38,7 +38,6 @@ export default function PlayerDetailDrawer({
     setImageError(false);
   }, [player]);
 
-  // Lock body scroll when drawer is open — save/restore scroll position
   useEffect(() => {
     if (isOpen && mounted) {
       const scrollY = window.scrollY;
@@ -69,7 +68,6 @@ export default function PlayerDetailDrawer({
 
   if (!player || !mounted) return null;
 
-  // Position label helpers
   const getCategoryName = (cat: ScoutingPlayer['category']) => {
     switch (cat) {
       case 'GK': return 'Goalkeeper';
@@ -79,7 +77,6 @@ export default function PlayerDetailDrawer({
     }
   };
 
-  // Stat color code helpers
   const getStatColor = (val: number) => {
     if (val >= 90) return 'bg-emerald-500';
     if (val >= 80) return 'bg-teal-500';
@@ -91,7 +88,6 @@ export default function PlayerDetailDrawer({
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop Blur */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.6 }}
@@ -100,7 +96,6 @@ export default function PlayerDetailDrawer({
             className="fixed inset-0 bg-black/80 backdrop-blur-sm z-45"
           />
 
-          {/* Slide-in Drawer Container */}
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -108,7 +103,6 @@ export default function PlayerDetailDrawer({
             transition={{ type: 'spring', stiffness: 220, damping: 28 }}
             className="fixed top-0 bottom-0 right-0 w-full max-w-lg h-[100dvh] max-h-[100dvh] bg-[#0A0A0A] border-l border-white/10 shadow-2xl z-50 flex flex-col font-mono text-xs"
           >
-            {/* Header Area */}
             <div className="p-6 md:p-8 border-b border-white/10">
               <div className="flex justify-between items-start mb-6">
                 <div className="flex items-center gap-3.5">
@@ -139,7 +133,6 @@ export default function PlayerDetailDrawer({
                 </button>
               </div>
 
-              {/* Quick stats tags */}
               <div className="grid grid-cols-3 gap-3">
                 <div className="bg-white/[0.02] border border-white/5 p-3 text-center">
                   <span className="text-[8px] text-white/30 uppercase block mb-1">Position</span>
@@ -156,9 +149,7 @@ export default function PlayerDetailDrawer({
               </div>
             </div>
 
-            {/* Body content — scrollable */}
             <div className="flex-1 min-h-0 overflow-y-auto p-6 md:p-8 space-y-6">
-              {/* Profile Description */}
               <div className="space-y-2">
                 <h4 className="text-[9px] text-white/40 uppercase tracking-widest border-b border-white/5 pb-1">Tactical Fingerprint</h4>
                 <p className="text-[10px] text-white/75 font-sans leading-relaxed font-light">
@@ -166,7 +157,6 @@ export default function PlayerDetailDrawer({
                 </p>
               </div>
 
-              {/* Detailed Skill Ratings (Scouting Progress Bars) */}
               <div className="space-y-4">
                 <h4 className="text-[9px] text-white/40 uppercase tracking-widest border-b border-white/5 pb-1">Scout Performance Matrix</h4>
                 <div className="space-y-3">
@@ -187,7 +177,6 @@ export default function PlayerDetailDrawer({
                 </div>
               </div>
 
-              {/* Tactical Instructions */}
               <div className="space-y-3 bg-white/[0.02] border border-white/5 p-4">
                 <h4 className="text-[9px] text-emerald-400 uppercase tracking-widest flex items-center gap-1">
                   <Award className="w-3.5 h-3.5" />
@@ -198,7 +187,6 @@ export default function PlayerDetailDrawer({
                 </p>
               </div>
 
-              {/* Key attributes tags */}
               <div className="space-y-2">
                 <h4 className="text-[9px] text-white/40 uppercase tracking-widest border-b border-white/5 pb-1">Scout Signature Qualities</h4>
                 <div className="flex flex-wrap gap-1.5">
@@ -211,7 +199,6 @@ export default function PlayerDetailDrawer({
               </div>
             </div>
 
-            {/* Bottom Actions Area */}
             <div className="p-6 md:p-8 border-t border-white/10 bg-black/35 flex flex-col sm:flex-row gap-3">
               <button
                 onClick={onToggleWatchlist}

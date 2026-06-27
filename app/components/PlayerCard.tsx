@@ -16,7 +16,6 @@ interface PlayerCardProps {
 }
 
 export default function PlayerCard({ player, onClick }: PlayerCardProps) {
-  // Helper colors for positions
   const getPositionBadgeClass = (category: ScoutingPlayer['category']) => {
     switch (category) {
       case 'GK': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
@@ -27,7 +26,6 @@ export default function PlayerCard({ player, onClick }: PlayerCardProps) {
     }
   };
 
-  // Compute average scouting rating
   const averageRating = Math.round(
     (player.stats.pace +
       player.stats.dribbling +
@@ -37,7 +35,6 @@ export default function PlayerCard({ player, onClick }: PlayerCardProps) {
       player.stats.physical) / 6
   );
 
-  // Handle image error state
   const [imageError, setImageError] = React.useState(false);
 
   return (
@@ -51,10 +48,8 @@ export default function PlayerCard({ player, onClick }: PlayerCardProps) {
       onClick={onClick}
       className="bg-[#0e100e] border border-white/10 p-5 rounded-none flex flex-col justify-between transition-all duration-300 relative group h-66 cursor-pointer"
     >
-      {/* Background Subtle Gradient */}
       <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-white/[0.015] to-transparent pointer-events-none" />
 
-      {/* Top section: Badge and Rating */}
       <div className="space-y-2">
         <div className="flex justify-between items-center">
           <span className={`px-2 py-0.5 rounded-sm text-[8px] font-mono uppercase tracking-widest border ${getPositionBadgeClass(player.category)}`}>
@@ -66,7 +61,6 @@ export default function PlayerCard({ player, onClick }: PlayerCardProps) {
           </div>
         </div>
 
-        {/* Player Name, Photo, and Club */}
         <div className="pt-2 flex items-center space-x-3.5">
           <div className="w-10 h-10 bg-black border border-white/10 flex items-center justify-center font-mono text-xs text-emerald-400 font-bold relative shrink-0 overflow-hidden">
             {!imageError && player.imageUrl ? (
@@ -91,7 +85,6 @@ export default function PlayerCard({ player, onClick }: PlayerCardProps) {
         </div>
       </div>
 
-      {/* Center attributes section */}
       <div className="py-3 border-y border-white/5 flex flex-wrap gap-1">
         {player.keyAttributes.map((attr, idx) => (
           <span key={idx} className="bg-white/[0.02] border border-white/5 px-2 py-0.5 text-[8px] font-mono text-white/60 uppercase">
@@ -100,7 +93,6 @@ export default function PlayerCard({ player, onClick }: PlayerCardProps) {
         ))}
       </div>
 
-      {/* Bottom section: Value and Nationality */}
       <div className="pt-3 flex items-end justify-between">
         <div className="flex flex-col">
           <span className="text-[8px] font-mono text-white/35 uppercase tracking-widest">Market Value</span>

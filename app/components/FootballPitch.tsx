@@ -28,16 +28,14 @@ export default function FootballPitch({
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [hoveredPlayerId, setHoveredPlayerId] = useState<string | null>(null);
 
-  // Constants mapping 0-100 percentages to our SVG width (800) and height (1100)
-  // playable pitch coordinates range from X: [40, 760] and Y: [40, 1060] (40px margins)
   const PITCH_WIDTH = 800;
   const PITCH_HEIGHT = 1100;
   const MARGIN = 40;
-  const PLAYABLE_W = PITCH_WIDTH - MARGIN * 2; // 720
-  const PLAYABLE_H = PITCH_HEIGHT - MARGIN * 2; // 1020
+  const PLAYABLE_W = PITCH_WIDTH - MARGIN * 2;
+  const PLAYABLE_H = PITCH_HEIGHT - MARGIN * 2;
 
   const getActualX = (pctX: number) => MARGIN + (pctX / 100) * PLAYABLE_W;
-  const getActualY = (pctY: number) => MARGIN + (100 - pctY) / 100 * PLAYABLE_H; // y=100 is opponent goal (top), y=0 is defensive goal (bottom)
+  const getActualY = (pctY: number) => MARGIN + (100 - pctY) / 100 * PLAYABLE_H;
 
   const handlePointerDown = (player: PlayerNode, e: React.PointerEvent) => {
     if (!sandboxMode) {
@@ -54,15 +52,12 @@ export default function FootballPitch({
     const rect = svg.getBoundingClientRect();
 
     const handlePointerMove = (moveEvent: PointerEvent) => {
-      // Calculate coordinates relative to the SVG bounding box
       const relX = ((moveEvent.clientX - rect.left) / rect.width) * PITCH_WIDTH;
       const relY = ((moveEvent.clientY - rect.top) / rect.height) * PITCH_HEIGHT;
 
-      // Map back to percentages
       let pctX = ((relX - MARGIN) / PLAYABLE_W) * 100;
       let pctY = 100 - ((relY - MARGIN) / PLAYABLE_H) * 100;
 
-      // Constrain within pitch boundaries [0, 100]
       pctX = Math.max(0, Math.min(100, pctX));
       pctY = Math.max(0, Math.min(100, pctY));
 
@@ -78,7 +73,6 @@ export default function FootballPitch({
     window.addEventListener('pointerup', handlePointerUp);
   };
 
-  // Helper to categorize category icons
   const getCategoryIcon = (category: PlayerCategory) => {
     switch (category) {
       case 'GK':
@@ -92,14 +86,12 @@ export default function FootballPitch({
     }
   };
 
-  // Groups of players for drawing visual links
   const defenders = players.filter(p => p.category === 'DF').sort((a, b) => a.x - b.x);
   const midfielders = players.filter(p => p.category === 'MF').sort((a, b) => a.x - b.x);
   const forwards = players.filter(p => p.category === 'FW').sort((a, b) => a.x - b.x);
 
   return (
     <div className="relative w-full aspect-[8/11] bg-[#050605] rounded-sm border border-white/10 shadow-xl overflow-hidden select-none" id="tactical-pitch-container">
-      {/* Absolute Header Overlay */}
       <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-10 pointer-events-none" id="pitch-overlay-header">
         <div className="flex items-center space-x-2 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-sm border border-white/10 shadow-md">
           <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -121,13 +113,11 @@ export default function FootballPitch({
         id="football-pitch-svg"
       >
         <defs>
-          {/* Pitch Outer Shadow / Vignette */}
           <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
             <stop offset="60%" stopColor="#000000" stopOpacity="0" />
             <stop offset="100%" stopColor="#000000" stopOpacity="0.9" />
           </radialGradient>
 
-          {/* Player Glow Gradients */}
           <radialGradient id="player-glow-selected" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#10b981" stopOpacity="0.4" />
             <stop offset="50%" stopColor="#10b981" stopOpacity="0.15" />
@@ -140,13 +130,11 @@ export default function FootballPitch({
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </radialGradient>
 
-          {/* Tactical Overlay Patterns */}
           <pattern id="diagonal-stripes" width="40" height="40" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
             <line x1="0" y1="0" x2="0" y2="40" stroke="#10b981" strokeWidth="1.5" strokeOpacity="0.1" />
           </pattern>
         </defs>
 
-        {/* 1. Base Pitch Grass Pattern (Alternating Minimal Stripes) */}
         <g id="pitch-background-stripes">
           {Array.from({ length: 10 }).map((_, i) => {
             const stripeHeight = PLAYABLE_H / 10;
@@ -163,7 +151,6 @@ export default function FootballPitch({
               />
             );
           })}
-          {/* Subtle outer border */}
           <rect
             x={MARGIN}
             y={MARGIN}
@@ -176,7 +163,6 @@ export default function FootballPitch({
           />
         </g>
 
-        {/* 2. Tactical Overlay Zones (Half-spaces, Wing Channels, Pressing Zones) */}
         <AnimatePresence>
           {activeOverlay === 'halfspaces' && (
             <motion.g
@@ -225,7 +211,6 @@ export default function FootballPitch({
               transition={{ duration: 0.4 }}
               id="overlay-channels"
             >
-              {/* Left Flank */}
               <rect
                 x={MARGIN}
                 y={MARGIN}
@@ -238,7 +223,6 @@ export default function FootballPitch({
                 strokeDasharray="4 4"
                 strokeOpacity="0.1"
               />
-              {/* Right Flank */}
               <rect
                 x={620}
                 y={MARGIN}
@@ -251,7 +235,6 @@ export default function FootballPitch({
                 strokeDasharray="4 4"
                 strokeOpacity="0.1"
               />
-              {/* Central Channel */}
               <rect
                 x={300}
                 y={MARGIN}
@@ -302,48 +285,33 @@ export default function FootballPitch({
           )}
         </AnimatePresence>
 
-        {/* 3. Core Pitch Marking Lines (Subtle Minimalist Glowing Lines) */}
         <g id="pitch-markings" stroke="rgba(255,255,255,0.08)" strokeWidth="1.5" fill="none">
-          {/* Halfway line */}
           <line x1={MARGIN} y1={550} x2={PITCH_WIDTH - MARGIN} y2={550} />
           
-          {/* Center circle */}
           <circle cx={400} cy={550} r={90} />
           <circle cx={400} cy={550} r={3} fill="rgba(255,255,255,0.15)" />
 
-          {/* Bottom Penalty Box */}
           <rect x={180} y={MARGIN} width={440} height={200} />
-          {/* Bottom 6-yard box */}
           <rect x={300} y={MARGIN} width={200} height={60} />
-          {/* Bottom penalty spot */}
           <circle cx={400} cy={170} r={3} fill="rgba(255,255,255,0.15)" />
-          {/* Bottom penalty arc */}
+          
           <path d="M 318.5,240 A 90,90 0 0,0 481.5,240" />
 
-          {/* Top Penalty Box */}
           <rect x={180} y={1100 - MARGIN - 200} width={440} height={200} />
-          {/* Top 6-yard box */}
           <rect x={300} y={1100 - MARGIN - 60} width={200} height={60} />
-          {/* Top penalty spot */}
           <circle cx={400} cy={930} r={3} fill="rgba(255,255,255,0.15)" />
-          {/* Top penalty arc */}
           <path d="M 318.5,860 A 90,90 0 0,1 481.5,860" />
 
-          {/* Corner arcs */}
           <path d="M 60,40 A 20,20 0 0,1 40,60" />
           <path d="M 740,40 A 20,20 0 0,1 760,60" />
           <path d="M 40,1040 A 20,20 0 0,1 60,1060" />
           <path d="M 760,1040 A 20,20 0 0,1 740,1060" />
 
-          {/* Goals */}
           <rect x={340} y={20} width={120} height={20} stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
           <rect x={340} y={1060} width={120} height={20} stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
         </g>
-
-        {/* 4. Dynamic Structure Lines connecting Tactical Positions (Inter-player relations) */}
         {!sandboxMode && (
           <g id="tactical-connections" strokeDasharray="2 3">
-            {/* 4.1 Defensive compactness line */}
             {defenders.length >= 3 && (
               <motion.path
                 layoutId="defense-line"
@@ -355,7 +323,6 @@ export default function FootballPitch({
               />
             )}
 
-            {/* 4.2 Midfield Control Shape */}
             {midfielders.length >= 3 && (
               <motion.path
                 layoutId="midfield-shape"
@@ -366,8 +333,6 @@ export default function FootballPitch({
                 transition={{ type: 'spring', stiffness: 70, damping: 15 }}
               />
             )}
-
-            {/* 4.3 Attacking Width Line */}
             {forwards.length >= 2 && (
               <motion.path
                 layoutId="attack-line"
@@ -381,7 +346,6 @@ export default function FootballPitch({
           </g>
         )}
 
-        {/* 5. Animated Player Nodes */}
         <g id="players-layer">
           {players.map((player) => {
             const actualX = getActualX(player.x);
@@ -398,7 +362,6 @@ export default function FootballPitch({
                 className={`cursor-pointer ${sandboxMode ? 'cursor-grab active:cursor-grabbing' : ''}`}
                 id={`player-group-${player.id}`}
               >
-                {/* Glowing Rings underneath */}
                 <AnimatePresence>
                   {isSelected && (
                     <motion.circle
@@ -430,7 +393,6 @@ export default function FootballPitch({
                   )}
                 </AnimatePresence>
 
-                {/* Main Player Circle (glowing border) */}
                 <motion.g
                   animate={{ x: actualX, y: actualY }}
                   transition={{
@@ -441,7 +403,6 @@ export default function FootballPitch({
                   }}
                   id={`player-node-${player.id}`}
                 >
-                  {/* Outer ring */}
                   <circle
                     cx={0}
                     cy={0}
@@ -462,7 +423,6 @@ export default function FootballPitch({
                     strokeWidth={isSelected ? 3 : 1.5}
                   />
 
-                  {/* Player Number */}
                   <text
                     cx={0}
                     cy={0}
@@ -475,7 +435,6 @@ export default function FootballPitch({
                     {player.number}
                   </text>
 
-                  {/* Category Pill Tag */}
                   <g transform="translate(0, -24)">
                     <rect
                       x={-13}
@@ -500,7 +459,6 @@ export default function FootballPitch({
                     </text>
                   </g>
 
-                  {/* Player Name Tag (Minimal card/pill) */}
                   <g transform="translate(0, 28)">
                     <rect
                       x={-50}
@@ -527,7 +485,6 @@ export default function FootballPitch({
                     </text>
                   </g>
 
-                  {/* Role label beneath Name */}
                   <g transform="translate(0, 44)">
                     <text
                       x={0}

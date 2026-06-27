@@ -31,7 +31,6 @@ function AnimatedNumber({ target }: { target: string }) {
 
   useEffect(() => {
     if (!hasNumber) return;
-    // Brief scramble effect
     let count = 0;
     const chars = '0123456789';
     const interval = setInterval(() => {

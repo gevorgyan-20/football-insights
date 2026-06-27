@@ -11,7 +11,6 @@ import { usePathname } from 'next/navigation';
 import { Newspaper, Search, Flame, Bell, X, Check, Menu, ChevronRight, Activity, Zap } from 'lucide-react';
 import CommandPalette from './CommandPalette';
 
-// Types for Global Toast Notifications
 export interface ToastMessage {
   id: string;
   title: string;
@@ -32,7 +31,6 @@ export default function AppShell({ children }: AppShellProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Live Clock
   useEffect(() => {
     const tick = () => {
       const now = new Date();
@@ -43,19 +41,16 @@ export default function AppShell({ children }: AppShellProps) {
     return () => clearInterval(interval);
   }, []);
 
-  // Scroll detection for header shadow
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  // Close mobile menu on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
@@ -68,7 +63,6 @@ export default function AppShell({ children }: AppShellProps) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isMobileMenuOpen]);
 
-  // Keyboard shortcut Ctrl+K
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
@@ -80,7 +74,6 @@ export default function AppShell({ children }: AppShellProps) {
     return () => window.removeEventListener('keydown', handleKey);
   }, []);
 
-  // Listen for custom events to show toast notifications
   useEffect(() => {
     const handleShowToast = (e: Event) => {
       const customEvent = e as CustomEvent<Omit<ToastMessage, 'id'>>;
@@ -99,12 +92,10 @@ export default function AppShell({ children }: AppShellProps) {
     };
   }, []);
 
-  // Dismiss toast
   const dismissToast = (id: string) => {
     setToasts(prev => prev.filter(t => t.id !== id));
   };
 
-  // Auto dismiss toasts after 4 seconds
   useEffect(() => {
     if (toasts.length > 0) {
       const timer = setTimeout(() => {
@@ -114,7 +105,6 @@ export default function AppShell({ children }: AppShellProps) {
     }
   }, [toasts]);
 
-  // Navigation Items
   const navItems = [
     { name: 'Home', path: '/home', icon: '⌂' },
     { name: 'Pitch', path: '/', icon: '⬡' },
@@ -129,7 +119,6 @@ export default function AppShell({ children }: AppShellProps) {
   return (
     <div className="min-h-screen bg-[#070808] text-[#F5F5F5] flex flex-col font-sans selection:bg-emerald-500 selection:text-slate-950">
       
-      {/* 1. Header: Single-Row Compact Premium Navbar */}
       <header
         className={`sticky top-0 z-40 border-b transition-all duration-300 ${
           isScrolled
@@ -137,12 +126,9 @@ export default function AppShell({ children }: AppShellProps) {
             : 'border-white/8 bg-[#070808]/95'
         } backdrop-blur-xl`}
       >
-        {/* Animated top accent line */}
         <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-emerald-500/60 to-transparent animate-gradient-x" />
 
         <div className="max-w-[1400px] mx-auto px-4 lg:px-6 h-14 flex items-center justify-between gap-3">
-
-          {/* ── Brand ── */}
           <Link href="/home" className="group flex items-center gap-2.5 shrink-0">
             <img
               src="/logo.png"
@@ -151,7 +137,6 @@ export default function AppShell({ children }: AppShellProps) {
             />
           </Link>
 
-          {/* ── Desktop Navigation ── */}
           <nav className="hidden lg:flex items-center gap-0.5 bg-white/[0.04] border border-white/[0.08] rounded-sm p-0.5">
             {navItems.map((item) => {
               const isActive = pathname === item.path;
@@ -174,15 +159,12 @@ export default function AppShell({ children }: AppShellProps) {
             })}
           </nav>
 
-          {/* ── Right Side Controls ── */}
           <div className="flex items-center gap-2 shrink-0">
-            {/* Live clock — hidden on small */}
             <div className="hidden xl:flex items-center gap-1.5 font-mono text-[10px] text-white/30 bg-white/[0.03] border border-white/[0.06] px-2.5 py-1.5">
               <Activity className="w-2.5 h-2.5 text-emerald-400 animate-pulse" />
               <span className="tabular-nums tracking-wider">{currentTime}</span>
             </div>
 
-            {/* Search button */}
             <button
               onClick={() => setIsPaletteOpen(true)}
               className="flex items-center gap-2 border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08] hover:border-emerald-500/40 px-3 py-1.5 text-[10px] font-mono text-white/50 hover:text-white transition-all duration-200 cursor-pointer group"
@@ -195,13 +177,10 @@ export default function AppShell({ children }: AppShellProps) {
               </span>
             </button>
 
-            {/* Live feed badge */}
             <div className="hidden lg:flex items-center gap-1.5 text-[9px] font-mono text-emerald-400/70 bg-emerald-950/20 border border-emerald-500/20 px-2.5 py-1.5">
               <Zap className="w-2.5 h-2.5 animate-pulse" />
               <span>LIVE</span>
             </div>
-
-            {/* Mobile hamburger */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="lg:hidden flex items-center justify-center w-8 h-8 border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08] transition-all cursor-pointer"
@@ -215,7 +194,6 @@ export default function AppShell({ children }: AppShellProps) {
           </div>
         </div>
 
-        {/* ── Mobile Dropdown Menu ── */}
         {isMobileMenuOpen && (
           <div
             ref={menuRef}
@@ -244,7 +222,6 @@ export default function AppShell({ children }: AppShellProps) {
         )}
       </header>
 
-      {/* 2. Breaking News Ticker */}
       <div className="bg-black border-b border-white/[0.07] py-1.5 overflow-hidden whitespace-nowrap select-none relative">
         <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-black to-transparent z-10 flex items-center pl-3">
           <span className="text-[8px] font-mono font-bold text-emerald-400 tracking-[0.2em] uppercase">FEED</span>
@@ -264,12 +241,10 @@ export default function AppShell({ children }: AppShellProps) {
         </div>
       </div>
 
-      {/* 3. Main Content Area */}
       <main className="flex-grow max-w-[1400px] mx-auto w-full px-4 lg:px-6 py-8 md:py-10 animate-fade-in-up">
         {children}
       </main>
 
-      {/* 4. Footer */}
       <footer className="border-t border-white/[0.08] bg-black/50 py-6 text-center text-[9.5px] font-mono text-white/35 mt-auto">
         <div className="max-w-[1400px] mx-auto px-4 lg:px-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2">
@@ -294,10 +269,8 @@ export default function AppShell({ children }: AppShellProps) {
         </div>
       </footer>
 
-      {/* 5. Command Palette */}
       <CommandPalette isOpen={isPaletteOpen} onClose={() => setIsPaletteOpen(false)} />
 
-      {/* 6. Toast Notifications */}
       <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none">
         {toasts.map((toast, i) => (
           <div
@@ -327,7 +300,6 @@ export default function AppShell({ children }: AppShellProps) {
   );
 }
 
-// Global helper to trigger toasts from anywhere in client code
 export function triggerScoutingToast(title: string, message: string, type: ToastMessage['type'] = 'info') {
   if (typeof window !== 'undefined') {
     const event = new CustomEvent('show-scouting-toast', {
